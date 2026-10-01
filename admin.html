@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin - Job Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .admin-page {
+            min-height: 100vh;
+            background: #f7f9fa;
+            padding: 40px 5%;
+            font-family: Poppins, Arial, sans-serif;
+            color: #10232d;
+        }
+
+        .admin-box {
+            max-width: 850px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        .admin-box h1 {
+            margin: 0 0 25px;
+            color: #06242d;
+        }
+
+        .admin-box h2 {
+            margin: 0 0 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #ffae00;
+        }
+
+        .preview {
+            width: 180px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .save-btn {
+            background: #ffae00;
+            color: #101c22;
+            padding: 12px 25px;
+            border: 0;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #ddd;
+            color: #222;
+            padding: 12px 25px;
+            border: 0;
+            border-radius: 25px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        .admin-job {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .admin-job img {
+            width: 100px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 7px;
+            background: #eee;
+        }
+
+        .admin-job-info {
+            flex: 1;
+        }
+
+        .admin-job-info h3 {
+            font-size: 14px;
+            margin: 0 0 5px;
+        }
+
+        .admin-job-info small {
+            color: #65727a;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            border: 0;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            background: #06242d;
+            color: #fff;
+        }
+
+        .delete-btn {
+            background: #d93636;
+            color: #fff;
+        }
+
+        .details-btn {
+            background: #ffae00;
+            color: #06242d;
+            border: 0;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .details-btn:hover {
+            background: #e99d00;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2482bf;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        .details-button-wrap {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .details-btn {
+            display: inline-block;
+            background: #ffae00;
+            color: #06242d;
+            padding: 12px 32px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .details-btn:hover {
+            background: #06242d;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .logout-btn {
+            float: right;
+            background: #d93636;
+            color: #fff;
+            border: 0;
+            padding: 9px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media (max-width: 650px) {
+
+            .admin-page {
+                padding: 20px 4%;
+            }
+
+            .admin-box {
+                padding: 20px;
+            }
+
+            .admin-job {
+                flex-wrap: wrap;
+            }
+
+            .admin-job-info {
+                min-width: calc(100% - 120px);
+            }
+
+        }
+
+    
+        /* ================= ADMIN LOGIN PASSWORD BOX ================= */
+        #adminLoginOverlay{
+            position:fixed;
+            inset:0;
+            z-index:999999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+            background:rgba(0,0,0,.62);
+        }
+
+        .admin-login-box{
+            width:min(390px,100%);
+            background:#fff;
+            border-radius:16px;
+            padding:30px;
+            text-align:center;
+            box-shadow:0 20px 60px rgba(0,0,0,.3);
+        }
+
+        .admin-login-icon{
+            font-size:36px;
+            margin-bottom:8px;
+        }
+
+        .admin-login-box h2{
+            color:#06242d;
+            margin:0 0 7px;
+        }
+
+        .admin-login-box > p{
+            color:#65727a;
+            font-size:12px;
+            margin:0 0 20px;
+        }
+
+        .admin-login-box label{
+            display:block;
+            text-align:left;
+        }
+
+        .admin-login-box label span{
+            display:block;
+            font-size:12px;
+            font-weight:600;
+            margin-bottom:6px;
+        }
+
+        .admin-login-box input{
+            width:100%;
+            height:44px;
+            padding:0 13px;
+            border:1px solid #dfe3e5;
+            border-radius:8px;
+            outline:none;
+            font-family:inherit;
+            font-size:13px;
+        }
+
+        .admin-login-box input:focus{
+            border-color:#ffae00;
+            box-shadow:0 0 0 3px rgba(255,174,0,.15);
+        }
+
+        .admin-login-box form > p{
+            min-height:17px;
+            color:#d93636;
+            font-size:11px;
+            margin:7px 0 0;
+        }
+
+        .admin-login-box button{
+            width:100%;
+            height:44px;
+            margin-top:5px;
+            border:0;
+            border-radius:8px;
+            background:#ffae00;
+            color:#06242d;
+            font-family:inherit;
+            font-weight:700;
+            cursor:pointer;
+        }
+
+        .admin-login-box button:hover{
+            background:#06242d;
+            color:#fff;
+        }
+
+
+        /* ================= BILL EDITOR ================= */
+        .bill-editor{
+            margin-top:30px;
+            padding-top:25px;
+            border-top:1px solid #eee;
+        }
+        .bill-editor h2{margin-bottom:15px}
+        .bill-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:12px 18px;
+        }
+        .bill-row-editor{
+            display:grid;
+            grid-template-columns:50px 1.5fr 1fr 1fr 1fr 36px;
+            gap:8px;
+            align-items:center;
+            margin-top:8px;
+        }
+        .bill-row-editor input{
+            width:100%;
+            padding:9px;
+            border:1px solid #ddd;
+            border-radius:7px;
+            outline:none;
+            font-family:inherit;
+        }
+        .bill-table-head{
+            display:grid;
+            grid-template-columns:50px 1.5fr 1fr 1fr 1fr 36px;
+            gap:8px;
+            margin-top:15px;
+            font-size:11px;
+            font-weight:700;
+        }
+        .remove-bill-row{
+            width:30px;
+            height:30px;
+            border:0;
+            border-radius:6px;
+            background:#d93636;
+            color:#fff;
+            font-size:18px;
+            line-height:30px;
+            cursor:pointer;
+            font-weight:700;
+        }
+        .remove-bill-row:hover{
+            background:#b72b2b;
+        }
+        .bill-actions{margin-top:18px}
+        .bill-msg{
+            display:inline-block;
+            margin-left:10px;
+            font-size:12px;
+            color:#159447;
+            font-weight:600;
+        }
+        @media(max-width:700px){
+            .bill-grid{grid-template-columns:1fr}
+            .bill-row-editor,
+            .bill-table-head{
+                grid-template-columns:35px 1.4fr 1fr 1fr 1fr 30px;
+                gap:5px;
+            }
+            .bill-row-editor input{padding:7px;font-size:11px}
+        }
+
+    </style>
+
+
+<style id="cm-admin-theme">
+/* CaterMate admin visual refresh — functionality unchanged */
+body{
+    background:#f1eee6 !important;
+}
+.admin-page{
+    background:
+        radial-gradient(rgba(38,42,39,.10) .8px, transparent .8px) !important;
+    background-size:8px 8px !important;
+    padding:42px 5% 60px !important;
+}
+.admin-box{
+    max-width:980px !important;
+    background:#fff !important;
+    border:1px solid #dedfd9 !important;
+    border-radius:20px !important;
+    box-shadow:0 18px 45px rgba(20,24,22,.10) !important;
+    padding:34px !important;
+}
+.admin-box h1,.admin-box h2{
+    color:#151a18 !important;
+}
+.admin-box h1{
+    font-size:32px !important;
+}
+.form-group input,.form-group select,
+.bill-row-editor input,
+.multi-bill-toolbar select{
+    border:1px solid #dfe1dd !important;
+    border-radius:9px !important;
+    background:#fbfaf7 !important;
+}
+.form-group input:focus,.form-group select:focus,
+.bill-row-editor input:focus{
+    border-color:#d99a58 !important;
+    box-shadow:0 0 0 3px rgba(217,154,88,.13) !important;
+}
+.save-btn{
+    background:#151816 !important;
+    color:#fff !important;
+    border-radius:9px !important;
+}
+.save-btn:hover{
+    background:#f0b46e !important;
+    color:#151816 !important;
+}
+.cancel-btn{
+    border-radius:9px !important;
+}
+.admin-job{
+    border:1px solid #dedfd9 !important;
+    border-radius:14px !important;
+    box-shadow:0 6px 18px rgba(20,24,22,.05) !important;
+}
+.edit-btn{
+    background:#15282d !important;
+    border-radius:8px !important;
+}
+.details-btn{
+    background:#f0b46e !important;
+    color:#151816 !important;
+    border-radius:22px !important;
+}
+.logout-btn{
+    border-radius:9px !important;
+}
+.bill-editor{
+    border-top:1px solid #e4e3de !important;
+}
+#adminLoginOverlay{
+    background:rgba(15,17,16,.72) !important;
+}
+.admin-login-box{
+    border-radius:18px !important;
+    border:1px solid #e2dfd7 !important;
+}
+.admin-login-box button{
+    background:#151816 !important;
+    color:#fff !important;
+    border-radius:9px !important;
+}
+.admin-login-box button:hover{
+    background:#f0b46e !important;
+    color:#151816 !important;
+}
+@media(max-width:650px){
+    .admin-box{padding:22px !important;}
+}
+</style>
+
+
+<style id="cm-universal-admin-responsive">
+/* Universal responsive admin layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+img{max-width:100%}
+.admin-page{width:100%;min-height:100vh}
+.admin-box{width:100%;max-width:980px}
+.form-group input,.form-group select,.bill-row-editor input{min-width:0;max-width:100%}
+.admin-job{min-width:0}
+.admin-job-info{min-width:0;overflow-wrap:anywhere}
+.admin-job-info h3,.admin-job-info small{overflow-wrap:anywhere}
+.bill-editor{width:100%;overflow:hidden}
+.bill-grid{min-width:0}
+.bill-row-editor,.bill-table-head{min-width:0}
+.bill-row-editor>*{min-width:0}
+.bill-row-editor input{min-width:0}
+@media(max-width:900px){
+  .admin-page{padding:28px 3% 45px!important}
+  .admin-box{padding:25px!important}
+}
+@media(max-width:650px){
+  .admin-page{padding:16px 3% 30px!important}
+  .admin-box{padding:18px!important;border-radius:14px!important}
+  .admin-box h1{font-size:25px!important;line-height:1.2}
+  .logout-btn{float:none;display:block;margin:0 0 15px auto}
+  .admin-job{display:grid;grid-template-columns:72px minmax(0,1fr);gap:9px;padding:9px}
+  .admin-job img{width:72px;height:58px}
+  .admin-job-info{grid-column:2}
+  .admin-job .edit-btn,.admin-job .delete-btn,.admin-job .details-btn{
+    width:100%;margin:0
+  }
+  .admin-job > *:last-child{grid-column:2}
+  .bill-grid{grid-template-columns:1fr!important}
+  .bill-table-head{display:none!important}
+  .bill-row-editor{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:8px!important;
+    padding:10px;
+    border:1px solid #dedfd9;
+    border-radius:10px;
+    background:#fbfaf7;
+  }
+  .bill-row-editor::before{content:"Staff";font-size:10px;font-weight:700}
+  .bill-row-editor input{font-size:12px!important;padding:9px!important}
+  .bill-row-editor input.bill-staff{grid-column:1/-1}
+  .bill-row-editor .remove-bill-row{justify-self:end}
+  .bill-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .bill-actions .save-btn,.bill-actions .cancel-btn{margin:0}
+}
+@media(max-width:400px){
+  .admin-page{padding:10px 2% 20px!important}
+  .admin-box{padding:14px!important}
+  .admin-box h1{font-size:22px!important}
+  .form-group label{font-size:11px}
+  .form-group input,.form-group select{font-size:12px;padding:10px}
+  .admin-job{grid-template-columns:58px minmax(0,1fr)}
+  .admin-job img{width:58px;height:50px}
+  .bill-row-editor{grid-template-columns:1fr!important}
+  .bill-row-editor input.bill-staff{grid-column:auto}
+}
+</style>
+
+
+<style id="photo-replace-fix">
+.photo-replace-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:10px;
+}
+.replace-photo-btn,
+.remove-photo-btn{
+    border:0;
+    padding:9px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:700;
+}
+.replace-photo-btn{
+    background:#06242d;
+    color:#fff;
+}
+.replace-photo-btn:hover{
+    background:#ffae00;
+    color:#06242d;
+}
+.remove-photo-btn{
+    background:#eee;
+    color:#333;
+}
+.remove-photo-btn:hover{
+    background:#d93636;
+    color:#fff;
+}
+.preview{
+    max-width:100%;
+    width:240px;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-top:10px;
+    border:1px solid #ddd;
+    background:#f3f3f3;
+}
+@media(max-width:650px){
+    .photo-replace-actions{
+        width:100%;
+    }
+    .replace-photo-btn,
+    .remove-photo-btn{
+        flex:1 1 140px;
+        min-height:42px;
+    }
+    .preview{
+        width:100%;
+        max-width:320px;
+        height:190px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="admin-page">
+
+    <div class="admin-box">
+
+        <a href="index.html" class="back-btn">
+            ← Back to Website
+        </a>
+
+        <button
+            type="button"
+            class="logout-btn"
+            onclick="adminLogout()"
+        >
+            Logout
+        </button>
+
+        <h1>
+            Manage Job Slots
+        </h1>
+
+
+        <form id="jobForm">
+
+            <input
+                type="hidden"
+                id="jobId"
+            >
+
+
+            <div class="form-group">
+
+                <label>Job Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Wedding Catering - Palakkad"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Palakkad, Kerala"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Location Link</label>
+
+                <input
+                    type="url"
+                    id="locationLink"
+                    placeholder="https://maps.google.com/..."
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Date</label>
+
+                <input
+                    type="text"
+                    id="date"
+                    placeholder="20 May 2026"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Boys Needed</label>
+
+                <input
+                    type="number"
+                    id="boys"
+                    placeholder="10"
+                    min="0"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Meal</label>
+
+                <select id="meal">
+
+                    <option>Lunch</option>
+                    <option>Dinner</option>
+                    <option>Breakfast</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Dress Code</label>
+
+                <input
+                    type="text"
+                    id="dressCode"
+                    value="Black Pant, White Shirt"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Price</label>
+
+                <input
+                    type="number"
+                    id="price"
+                    placeholder="450"
+                    min="0"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Job Photo</label>
+
+                <input
+                    type="file"
+                    id="photo"
+                    accept="image/*"
+                >
+
+                <div class="photo-replace-actions">
+                    <button type="button" id="replacePhotoBtn" class="replace-photo-btn">
+                        Replace Photo
+                    </button>
+                    <button type="button" id="removePhotoBtn" class="remove-photo-btn">
+                        Remove Photo
+                    </button>
+                </div>
+
+                <img
+                    id="preview"
+                    class="preview"
+                    alt="Photo Preview"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="save-btn"
+            >
+                Save Job
+            </button>
+
+
+            <button
+                type="button"
+                class="cancel-btn"
+                onclick="resetJobForm()"
+            >
+                Cancel
+            </button>
+
+        </form>
+
+
+        <hr style="margin:30px 0">
+
+
+        <h2>
+            Existing Jobs
+        </h2>
+
+
+        <div id="adminJobList"></div>
+
+        <section class="bill-editor">
+            <h2>Edit Bill Form</h2>
+
+            <div class="multi-bill-toolbar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px;">
+                <label for="adminBillSelect" style="font-weight:700;">Bill:</label>
+                <select id="adminBillSelect" style="flex:1;min-width:220px;padding:10px;border:1px solid #d8e0e3;border-radius:8px;">
+                </select>
+                <button type="button" class="save-btn" onclick="createNextBill()">+ New Bill</button>
+                <button type="button" class="cancel-btn" onclick="deleteSelectedBill()">Delete Bill</button>
+            </div>
+
+            <div class="bill-grid">
+                <div class="form-group">
+                    <label>Voucher No</label>
+                    <input id="billVoucherNo" type="text" placeholder="Voucher number">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input id="billDate" type="text" placeholder="DD/MM/YYYY">
+                </div>
+                <div class="form-group">
+                    <label>Event / Function Name</label>
+                    <input id="billEventName" type="text" placeholder="Event name">
+                </div>
+                <div class="form-group">
+                    <label>Event Date</label>
+                    <input id="billEventDate" type="text" placeholder="DD/MM/YYYY">
+                </div>
+                <div class="form-group">
+                    <label>Location / Venue</label>
+                    <input id="billVenue" type="text" placeholder="Venue">
+                </div>
+                <div class="form-group">
+                    <label>Staff Captain</label>
+                    <input id="billStaffCaptain" type="text" placeholder="Staff captain">
+                </div>
+                <div class="form-group">
+                    <label>Grand Total</label>
+                    <input id="billGrandTotal" type="text" placeholder="₹ 0">
+                </div>
+            </div>
+
+            <div class="bill-table-head">
+                <span>Sl No.</span>
+                <span>Staff Name / Role</span>
+                <span>Expense</span>
+                <span>Daily Wage</span>
+                <span>Total Amount</span>
+                <span></span>
+            </div>
+
+            <div id="billRowEditors"></div>
+
+            <div class="bill-actions">
+                <button type="button" class="save-btn" onclick="addBillRow()">
+                    + Add Staff
+                </button>
+                <button type="button" class="save-btn" onclick="saveBillForm()">
+                    Save Bill
+                </button>
+                <button type="button" class="cancel-btn" onclick="resetBillForm()">
+                    Clear Bill
+                </button>
+                <span id="billSaveMessage" class="bill-msg"></span>
+            </div>
+        </section>
+
+        <div class="details-button-wrap">
+            <a
+                href="https://docs.google.com/spreadsheets/d/1C8rcv9B-HcwdyAH2ekfqtr5xbuoJPUbcFAXRiY4uxjg/edit?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="details-btn"
+            >
+                Details
+            </a>
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+const ADMIN_PASSWORD = "5423f7fe";
+
+const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbx3Vo8p2fUkNrtUAzKUdgH-VUwpNaE0vmWp_k-Bm5-q1hlZpDnzvOOJk7MLkbGC8_U9HA/exec";
+
+const DETAILS_LINK =
+    "https://docs.google.com/spreadsheets/d/1C8rcv9B-HcwdyAH2ekfqtr5xbuoJPUbcFAXRiY4uxjg/edit?usp=sharing";
+
+if (sessionStorage.getItem("adminAuthenticated") !== "true") {
+    showAdminLogin();
+}
+
+function showAdminLogin() {
+    const overlay = document.createElement("div");
+    overlay.id = "adminLoginOverlay";
+    overlay.innerHTML = `
+        <div class="admin-login-box">
+            <div class="admin-login-icon">🔒</div>
+            <h2>Admin Login</h2>
+            <p>Enter your password to access Job Management.</p>
+            <form id="adminLoginForm">
+                <label>
+                    <span>Password</span>
+                    <input id="adminLoginPassword" type="password"
+                           autocomplete="current-password"
+                           placeholder="Enter password" required>
+                </label>
+                <p id="adminLoginError"></p>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const form = document.getElementById("adminLoginForm");
+    const input = document.getElementById("adminLoginPassword");
+    const error = document.getElementById("adminLoginError");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (input.value === ADMIN_PASSWORD) {
+            sessionStorage.setItem("adminAuthenticated", "true");
+            overlay.remove();
+            loadJobs();
+            return;
+        }
+
+        error.textContent = "Incorrect password.";
+        input.value = "";
+        input.focus();
+    });
+
+    setTimeout(() => input.focus(), 50);
+}
+
+function adminLogout() {
+    sessionStorage.removeItem("adminAuthenticated");
+    window.location.href = "index.html";
+}
+
+const form = document.getElementById("jobForm");
+const photoInput = document.getElementById("photo");
+const preview = document.getElementById("preview");
+
+let jobs = [];
+
+// ==========================================
+// DATE DISPLAY FORMAT
+// ==========================================
+function formatDisplayDate(value) {
+    const raw = String(value ?? "").trim();
+    if (!raw) return "";
+
+    if (/^\d{1,2}[\/-]\d{1,2}[\/-]\d{4}$/.test(raw)) return raw;
+
+    const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:T|$)/);
+    if (iso) {
+        const [, year, month, day] = iso;
+        return `${day} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(month) - 1]} ${year}`;
+    }
+
+    const parsed = new Date(raw);
+    if (!Number.isNaN(parsed.getTime())) {
+        return parsed.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    return raw;
+}
+
+function normalizeJob(job) {
+    return {
+        id: String(job.id || Date.now()),
+        title: String(job.title ?? job.siteName ?? ""),
+        location: String(job.location ?? job.place ?? ""),
+        locationLink: String(job.locationLink ?? ""),
+        date: formatDisplayDate(job.date),
+        boys: String(Math.max(0, Number(job.boys) || 0)),
+        meal: String(job.meal ?? "Lunch"),
+        dressCode: String(job.dressCode ?? job.description ?? "Black Pant, White Shirt"),
+        price: String(job.price ?? "0"),
+        image: String(job.image ?? "")
+    };
+}
+
+async function loadJobs() {
+    try {
+        const cachedJobsStr = localStorage.getItem("elaria_jobs_cache");
+        const cacheTimestamp = localStorage.getItem("elaria_jobs_timestamp");
+        
+        if (cachedJobsStr && cacheTimestamp && (Date.now() - parseInt(cacheTimestamp) < 120000)) {
+            try {
+                const parsedCache = JSON.parse(cachedJobsStr);
+                if (parsedCache.status === "success" && Array.isArray(parsedCache.jobs)) {
+                    jobs = parsedCache.jobs.map(normalizeJob);
+                    displayAdminJobs();
+                    // Load background updates without blocking UI
+                    fetchAdminJobsInBackground();
+                    return true;
+                }
+            } catch (e) {}
+        }
+        
+        return await fetchAdminJobsInBackground();
+    } catch (error) {
+        console.error("LOAD JOBS ERROR:", error);
+        displayAdminJobs();
+        alert("Could not connect to Google Sheets. Please check your internet connection.");
+        return false;
+    }
+}
+
+async function fetchAdminJobsInBackground() {
+    try {
+        const response = await fetch(
+            GOOGLE_SCRIPT_URL + "?action=getJobs&t=" + Date.now(),
+            { cache: "no-store" }
+        );
+        const data = await response.json();
+
+        if (!data || data.status !== "success" || !Array.isArray(data.jobs)) {
+            throw new Error("Invalid Google Sheets response");
+        }
+
+        localStorage.setItem("elaria_jobs_cache", JSON.stringify(data));
+        localStorage.setItem("elaria_jobs_timestamp", Date.now().toString());
+
+        jobs = data.jobs.map(normalizeJob);
+        displayAdminJobs();
+        return true;
+    } catch(e) {
+        console.error("Background load error:", e);
+        return false;
+    }
+}
+
+async function sendToServer(payload) {
+    try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+        });
+        
+        // Invalidate local storage cache immediately so frontend gets fresh data
+        localStorage.removeItem("elaria_jobs_cache");
+        localStorage.removeItem("elaria_jobs_timestamp");
+
+        return await response.json();
+    } catch (e) {
+        console.error("sendToServer Error:", e);
+        // Fallback for CORS issues if they happen
+        localStorage.removeItem("elaria_jobs_cache");
+        return { status: "success" };
+    }
+}
+
+function compressDataUrl(
+    dataUrl,
+    maxWidth = 900,
+    maxHeight = 600,
+    quality = 0.68
+) {
+    return new Promise(resolve => {
+        if (!dataUrl || !dataUrl.startsWith("data:image/")) {
+            resolve(dataUrl || "");
+            return;
+        }
+
+        const img = new Image();
+
+        img.onload = function () {
+            let width = img.naturalWidth;
+            let height = img.naturalHeight;
+
+            const scale = Math.min(
+                1,
+                maxWidth / width,
+                maxHeight / height
+            );
+
+            width = Math.max(1, Math.round(width * scale));
+            height = Math.max(1, Math.round(height * scale));
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(
+                canvas.toDataURL("image/jpeg", quality)
+            );
+        };
+
+        img.onerror = function () {
+            resolve(dataUrl);
+        };
+
+        img.src = dataUrl;
+    });
+}
+
+let originalJobImage = "";
+let photoWasRemoved = false;
+
+function showPhotoPreview(src) {
+    if (src) {
+        preview.src = src;
+        preview.style.display = "block";
+    } else {
+        preview.src = "";
+        preview.style.display = "none";
+    }
+}
+
+function bindPhotoInput() {
+    const input = document.getElementById("photo");
+    if (!input) return null;
+
+    input.addEventListener("change", handlePhotoChange);
+    window.photoInput = input;
+    return input;
+}
+
+function resetPhotoInput() {
+    const oldInput = document.getElementById("photo");
+    if (!oldInput) return null;
+
+    const newInput = oldInput.cloneNode(true);
+    oldInput.parentNode.replaceChild(newInput, oldInput);
+    return bindPhotoInput();
+}
+
+function handlePhotoChange() {
+    const file = this.files && this.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        resetPhotoInput();
+        return;
+    }
+
+    photoWasRemoved = false;
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        showPhotoPreview(event.target.result);
+    };
+
+    reader.onerror = function () {
+        alert("Unable to read the selected photo.");
+    };
+
+    reader.readAsDataURL(file);
+}
+
+bindPhotoInput();
+
+document.getElementById("replacePhotoBtn")?.addEventListener("click", function () {
+    const input = document.getElementById("photo");
+    if (input) input.click();
+});
+
+document.getElementById("removePhotoBtn")?.addEventListener("click", function () {
+    photoWasRemoved = true;
+    resetPhotoInput();
+    showPhotoPreview("");
+});
+
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const id =
+        document.getElementById("jobId").value.trim();
+
+    const title =
+        document.getElementById("title").value.trim();
+
+    const location =
+        document.getElementById("location").value.trim();
+
+    const locationLink =
+        document.getElementById("locationLink").value.trim();
+
+    const date =
+        document.getElementById("date").value.trim();
+
+    const boys =
+        document.getElementById("boys").value.trim();
+
+    const meal =
+        document.getElementById("meal").value;
+
+    const dressCode =
+        document.getElementById("dressCode").value.trim();
+
+    const price =
+        document.getElementById("price").value.trim();
+
+    if (!title || !location || !date || !boys || !dressCode || !price) {
+        alert("Please fill all required fields.");
+        return;
+    }
+
+    if (Number(boys) < 0 || Number(price) < 0) {
+        alert("Boys and Price cannot be negative.");
+        return;
+    }
+
+    const existingJob = id
+        ? jobs.find(job => String(job.id) === String(id))
+        : null;
+
+    let image = existingJob ? existingJob.image || "" : "";
+
+    if (photoWasRemoved) {
+        image = "";
+    }
+
+    const currentPhotoInput = document.getElementById("photo");
+    const file = currentPhotoInput && currentPhotoInput.files
+        ? currentPhotoInput.files[0]
+        : null;
+
+    if (file) {
+        try {
+            const rawImage = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+
+                reader.onload = e => resolve(e.target.result);
+                reader.onerror = reject;
+
+                reader.readAsDataURL(file);
+            });
+
+            image = await compressDataUrl(rawImage);
+        } catch (error) {
+            console.error("IMAGE ERROR:", error);
+            alert("Could not process the photo. Please try another image.");
+            return;
+        }
+    }
+
+    const job = {
+        id: id || String(Date.now()),
+        title,
+        location,
+        locationLink,
+        date,
+        boys: String(Number(boys)),
+        meal,
+        dressCode,
+        price: String(Number(price)),
+        image
+    };
+
+    try {
+        const action = id ? "editJob" : "addJob";
+
+        // Optimistic UI Update - immediately show it
+        if (action === "addJob") {
+            jobs.push(job);
+        } else {
+            const index = jobs.findIndex(j => String(j.id) === String(job.id));
+            if (index > -1) jobs[index] = job;
+        }
+        displayAdminJobs();
+
+        // Send to server in background
+        await sendToServer({
+            action,
+            job
+        });
+
+        alert(
+            id
+                ? "Job updated successfully!"
+                : "Job saved successfully!"
+        );
+
+        resetJobForm();
+    } catch (error) {
+        console.error("SAVE JOB ERROR:", error);
+        alert("Could not save the job. Please try again.");
+    }
+});
+
+function displayAdminJobs() {
+    const container = document.getElementById("adminJobList");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (!jobs.length) {
+        container.innerHTML = "<p>No jobs available.</p>";
+        return;
+    }
+
+    jobs.forEach(job => {
+        const row = document.createElement("div");
+        row.className = "admin-job";
+
+        const img = document.createElement("img");
+        img.src = job.image || "";
+        img.alt = job.title || "Job Photo";
+
+        const info = document.createElement("div");
+        info.className = "admin-job-info";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = job.title;
+
+        const small = document.createElement("small");
+        small.textContent =
+            `${job.location} • ₹${job.price} / Day • ${job.boys} Boys Remaining`;
+
+        info.appendChild(h3);
+        info.appendChild(small);
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "edit-btn";
+        editButton.textContent = "Edit";
+        editButton.addEventListener(
+            "click",
+            () => editJob(job.id)
+        );
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener(
+            "click",
+            () => deleteJob(job.id)
+        );
+
+        const detailsButton = document.createElement("a");
+        detailsButton.className = "details-btn";
+        detailsButton.textContent = "Details";
+        detailsButton.href = DETAILS_LINK;
+        detailsButton.target = "_blank";
+        detailsButton.rel = "noopener noreferrer";
+
+        row.appendChild(img);
+        row.appendChild(info);
+        row.appendChild(editButton);
+        row.appendChild(deleteButton);
+        container.appendChild(row);
+    });
+}
+
+function editJob(id) {
+    const job = jobs.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!job) {
+        alert("Job not found.");
+        return;
+    }
+
+    document.getElementById("jobId").value = job.id;
+    document.getElementById("title").value = job.title || "";
+    document.getElementById("location").value = job.location || "";
+    document.getElementById("locationLink").value = job.locationLink || "";
+    document.getElementById("date").value = job.date || "";
+    document.getElementById("boys").value = job.boys || "0";
+    document.getElementById("meal").value = job.meal || "Lunch";
+    document.getElementById("dressCode").value =
+        job.dressCode || "Black Pant, White Shirt";
+    document.getElementById("price").value = job.price || "0";
+
+    originalJobImage = job.image || "";
+    photoWasRemoved = false;
+
+    resetPhotoInput();
+    showPhotoPreview(originalJobImage);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+async function deleteJob(id) {
+    const confirmed = confirm(
+        "Are you sure you want to delete this job?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+        await sendToServer({
+            action: "deleteJob",
+            id: String(id)
+        });
+
+        await loadJobs();
+
+        alert("Job deleted successfully.");
+    } catch (error) {
+        console.error("DELETE JOB ERROR:", error);
+        alert("Job could not be deleted. Please try again.");
+    }
+}
+
+function resetJobForm() {
+    form.reset();
+
+    document.getElementById("jobId").value = "";
+
+    originalJobImage = "";
+    photoWasRemoved = false;
+
+    resetPhotoInput();
+    showPhotoPreview("");
+
+    document.getElementById("dressCode").value =
+        "Black Pant, White Shirt";
+}
+
+loadJobs();
+
+</script>
+
+
+
+<!-- Bill Form Management -->
+<script>
+const BILLS_KEY = "catermateBills";
+const LEGACY_BILL_KEY = "catermateBill";
+const SELECTED_BILL_KEY = "catermateSelectedBillId";
+
+const emptyBill = { id:"", voucherNo:"", date:"", eventName:"", eventDate:"", venue:"", staffCaptain:"", grandTotal:"", rows:[] };
+let serverBills = null;
+let billsLoading = false;
+
+function makeBillId(){ return "bill-" + Date.now() + "-" + Math.random().toString(36).slice(2,8); }
+function normalizeBill(bill){
+    bill = bill && typeof bill === "object" ? bill : {};
+    return {
+        ...emptyBill, ...bill,
+        id:String(bill.id || makeBillId()),
+        voucherNo:String(bill.voucherNo ?? ""), date:formatDisplayDate(bill.date),
+        eventName:String(bill.eventName ?? ""), eventDate:formatDisplayDate(bill.eventDate),
+        venue:String(bill.venue ?? ""), staffCaptain:String(bill.staffCaptain ?? ""),
+        grandTotal:String(bill.grandTotal ?? ""),
+        rows:Array.isArray(bill.rows) ? bill.rows.map(row => ({
+            staff:String(row?.staff ?? ""), expense:String(row?.expense ?? ""),
+            wage:String(row?.wage ?? ""), total:String(row?.total ?? "")
+        })) : []
+    };
+}
+function getCachedBills(){
+    try{
+        const saved=JSON.parse(localStorage.getItem(BILLS_KEY)||"[]");
+        if(Array.isArray(saved)&&saved.length) return saved.map(normalizeBill);
+        const legacy=JSON.parse(localStorage.getItem(LEGACY_BILL_KEY)||"null");
+        if(legacy&&typeof legacy==="object") return [normalizeBill(legacy)];
+    }catch(e){ console.error("BILLS CACHE ERROR:",e); }
+    return [];
+}
+function saveBillsCache(bills){ try{localStorage.setItem(BILLS_KEY,JSON.stringify(bills.map(normalizeBill)));}catch(e){} }
+function getBills(){ return Array.isArray(serverBills) ? serverBills : getCachedBills(); }
+function getSelectedBillId(){ return localStorage.getItem(SELECTED_BILL_KEY)||""; }
+function setSelectedBillId(id){ localStorage.setItem(SELECTED_BILL_KEY,String(id)); }
+function getSelectedBill(){ const bills=getBills(); if(!bills.length)return null; const id=getSelectedBillId(); return bills.find(b=>b.id===id)||bills[bills.length-1]; }
+
+async function loadBillsFromServer(){
+    if(billsLoading) return getBills();
+    billsLoading=true;
+    try{
+        const response=await fetch(GOOGLE_SCRIPT_URL+"?t="+Date.now(),{cache:"no-store"});
+        const data=await response.json();
+        if(!data||data.status!=="success"||!Array.isArray(data.bills)) throw new Error("Invalid bills response");
+        serverBills=data.bills.map(normalizeBill);
+        saveBillsCache(serverBills);
+        if(serverBills.length && !serverBills.some(b=>b.id===getSelectedBillId())) setSelectedBillId(serverBills[serverBills.length-1].id);
+        return serverBills;
+    }finally{ billsLoading=false; }
+}
+
+function populateAdminBillSelector(){
+    const select=document.getElementById("adminBillSelect"); if(!select)return;
+    const bills=getBills(); select.innerHTML="";
+    if(!bills.length){ select.innerHTML='<option value="">No bills</option>'; return; }
+    const selected=getSelectedBill();
+    bills.forEach((bill,index)=>{
+        const option=document.createElement("option"); option.value=bill.id;
+        option.textContent=(bill.eventName||"Work "+(index+1))+(bill.voucherNo?" — "+bill.voucherNo:"");
+        option.selected=!!selected&&bill.id===selected.id; select.appendChild(option);
+    });
+}
+document.getElementById("adminBillSelect")?.addEventListener("change",async function(){ setSelectedBillId(this.value); loadBillForm(); });
+
+async function createNextBill(){
+    const bill=normalizeBill({id:makeBillId(),voucherNo:"CM-"+(getBills().length+1),date:new Date().toLocaleDateString("en-IN"),rows:[]});
+    try{
+        await sendToServer({action:"saveBill",bill});
+        await loadBillsFromServer();
+        setSelectedBillId(bill.id); loadBillForm();
+        showBillMessage("New bill created successfully.");
+    }catch(e){ console.error("CREATE BILL ERROR:",e); alert("Could not create bill. Please try again."); }
+}
+
+async function deleteSelectedBill(){
+    const selected=getSelectedBill(); if(!selected)return;
+    if(!confirm("Delete this bill? This cannot be undone."))return;
+    try{
+        await sendToServer({action:"deleteBill",id:selected.id});
+        await loadBillsFromServer();
+        const bills=getBills();
+        if(bills.length) setSelectedBillId(bills[bills.length-1].id); else localStorage.removeItem(SELECTED_BILL_KEY);
+        loadBillForm(); showBillMessage("Bill deleted successfully.");
+    }catch(e){ console.error("DELETE BILL ERROR:",e); alert("Could not delete bill. Please try again."); }
+}
+
+function loadBillForm(){
+    const bills=getBills();
+    if(!bills.length){ renderBillEditors([{staff:"",expense:"",wage:"",total:""}]); populateAdminBillSelector(); return; }
+    const bill=getSelectedBill(); if(!bill)return;
+    populateAdminBillSelector();
+    document.getElementById("billVoucherNo").value=bill.voucherNo;
+    document.getElementById("billDate").value=bill.date;
+    document.getElementById("billEventName").value=bill.eventName;
+    document.getElementById("billEventDate").value=bill.eventDate;
+    document.getElementById("billVenue").value=bill.venue;
+    document.getElementById("billStaffCaptain").value=bill.staffCaptain;
+    document.getElementById("billGrandTotal").value=bill.grandTotal;
+    renderBillEditors(bill.rows.length?bill.rows:[{staff:"",expense:"",wage:"",total:""}]);
+}
+function renderBillEditors(rows){
+    const container=document.getElementById("billRowEditors"); container.innerHTML="";
+    rows.forEach((row,index)=>{
+        const wrapper=document.createElement("div"); wrapper.className="bill-row-editor"; wrapper.dataset.index=index;
+        wrapper.innerHTML=`<strong>${index+1}.</strong><input type="text" class="bill-staff" placeholder="Staff name / role"><input type="text" class="bill-expense" placeholder="Expense"><input type="text" class="bill-wage" placeholder="Daily wage"><input type="text" class="bill-total" placeholder="Total amount"><button type="button" class="remove-bill-row" onclick="removeBillRow(this)" title="Remove this staff">×</button>`;
+        wrapper.querySelector(".bill-staff").value=row.staff||""; wrapper.querySelector(".bill-expense").value=row.expense||""; wrapper.querySelector(".bill-wage").value=row.wage||""; wrapper.querySelector(".bill-total").value=row.total||"";
+        container.appendChild(wrapper);
+    });
+}
+function addBillRow(){ const rows=collectBillRows(); rows.push({staff:"",expense:"",wage:"",total:""}); renderBillEditors(rows); document.getElementById("billRowEditors").lastElementChild?.querySelector(".bill-staff")?.focus(); }
+function removeBillRow(button){ const row=button.closest(".bill-row-editor"); if(!row)return; const rows=collectBillRows(); rows.splice(Number(row.dataset.index),1); renderBillEditors(rows.length?rows:[{staff:"",expense:"",wage:"",total:""}]); }
+function collectBillRows(){ return Array.from(document.querySelectorAll(".bill-row-editor")).map(row=>({staff:row.querySelector(".bill-staff")?.value.trim()||"",expense:row.querySelector(".bill-expense")?.value.trim()||"",wage:row.querySelector(".bill-wage")?.value.trim()||"",total:row.querySelector(".bill-total")?.value.trim()||""})); }
+function showBillMessage(text){ const msg=document.getElementById("billSaveMessage"); if(msg){msg.textContent=text;setTimeout(()=>msg.textContent="",2500);} }
+
+async function saveBillForm(){
+    const selected=getSelectedBill(); if(!selected){ await createNextBill(); return; }
+    const updated=normalizeBill({...selected,voucherNo:document.getElementById("billVoucherNo").value.trim(),date:document.getElementById("billDate").value.trim(),eventName:document.getElementById("billEventName").value.trim(),eventDate:document.getElementById("billEventDate").value.trim(),venue:document.getElementById("billVenue").value.trim(),staffCaptain:document.getElementById("billStaffCaptain").value.trim(),grandTotal:document.getElementById("billGrandTotal").value.trim(),rows:collectBillRows()});
+    try{
+        await sendToServer({action:"saveBill",bill:updated});
+        await loadBillsFromServer(); setSelectedBillId(updated.id); loadBillForm();
+        showBillMessage(`${updated.rows.length} staff row(s) saved successfully!`);
+    }catch(e){ console.error("SAVE BILL ERROR:",e); alert("Could not save bill to Google Sheets. Please try again."); }
+}
+async function resetBillForm(){
+    if(!confirm("Clear this bill's details?"))return; const selected=getSelectedBill(); if(!selected)return;
+    const cleared=normalizeBill({...emptyBill,id:selected.id,voucherNo:selected.voucherNo});
+    try{ await sendToServer({action:"saveBill",bill:cleared}); await loadBillsFromServer(); setSelectedBillId(cleared.id); loadBillForm(); showBillMessage("Current bill cleared."); }
+    catch(e){ console.error("CLEAR BILL ERROR:",e); alert("Could not clear bill. Please try again."); }
+}
+
+(async function initBills(){
+    try{ await loadBillsFromServer(); }catch(e){ console.error("INITIAL BILLS LOAD ERROR:",e); }
+    if(!getBills().length){ await createNextBill(); } else { if(!getSelectedBillId()) setSelectedBillId(getBills()[getBills().length-1].id); loadBillForm(); }
+})();
+</script>
+
+</body>
+</html>

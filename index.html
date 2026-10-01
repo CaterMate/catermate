@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elaria Caterers - Book Your Catering Seat</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+        rel="stylesheet"
+    >
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+<style>
+/* ================= CHECK BILLS — MOBILE SAFE ================= */
+.check-bills-wrap{
+    position:relative !important;
+    width:100%;
+    min-height:72px;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:14px !important;
+    padding:12px 16px !important;
+    margin:0;
+    background:#fff !important;
+    box-sizing:border-box;
+    z-index:20;
+}
+
+.bill-info-text{
+    flex:1 1 auto;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#333a38;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.35;
+}
+
+.bill-info-text i{
+    flex:0 0 auto;
+    font-size:19px;
+    color:#c99a45;
+}
+
+.hero-check-bills{
+    position:static !important;
+    inset:auto !important;
+    float:none !important;
+    flex:0 0 126px !important;
+    width:126px !important;
+    min-width:126px !important;
+    height:42px !important;
+    padding:0 12px !important;
+    margin:0 !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:8px !important;
+    box-sizing:border-box;
+    background:#c99a45 !important;
+    color:#fff !important;
+    border:1.5px solid #c99a45 !important;
+    border-radius:22px !important;
+    text-decoration:none;
+    font-size:12px !important;
+    font-weight:700 !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+    box-shadow:0 3px 10px rgba(40,34,25,.10) !important;
+    transition:transform .2s ease, box-shadow .2s ease !important;
+}
+
+.hero-check-bills::after{
+    content:none !important;
+    display:none !important;
+}
+
+.hero-check-bills .bill-btn-text,
+.hero-check-bills .bill-btn-arrow{
+    display:inline-block !important;
+    color:#fff !important;
+    line-height:1 !important;
+}
+
+.bill-btn-arrow{
+    font-size:16px !important;
+    font-weight:500 !important;
+}
+
+.hero-check-bills:hover,
+.hero-check-bills:focus,
+.hero-check-bills:active{
+    background:#c99a45 !important;
+    color:#fff !important;
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(40,34,25,.14) !important;
+}
+
+.hero-check-bills:hover .bill-btn-text,
+.hero-check-bills:hover .bill-btn-arrow,
+.hero-check-bills:focus .bill-btn-text,
+.hero-check-bills:focus .bill-btn-arrow,
+.hero-check-bills:active .bill-btn-text,
+.hero-check-bills:active .bill-btn-arrow{
+    color:#fff !important;
+}
+
+@media(max-width:768px){
+    .check-bills-wrap{
+        min-height:72px;
+        gap:10px !important;
+        padding:11px 12px !important;
+    }
+
+    .bill-info-text{
+        font-size:12.5px;
+        line-height:1.3;
+    }
+
+    .bill-info-text i{
+        font-size:18px;
+    }
+
+    .hero-check-bills{
+        flex-basis:118px !important;
+        width:118px !important;
+        min-width:118px !important;
+        height:42px !important;
+        padding:0 10px !important;
+        gap:7px !important;
+        font-size:12px !important;
+    }
+}
+
+@media(max-width:480px){
+    .check-bills-wrap{
+        min-height:76px;
+        gap:9px !important;
+        padding:10px 10px !important;
+    }
+
+    .bill-info-text{
+        font-size:12px;
+        line-height:1.35;
+    }
+
+    .bill-info-text i{
+        font-size:17px;
+    }
+
+    .hero-check-bills{
+        flex-basis:112px !important;
+        width:112px !important;
+        min-width:112px !important;
+        height:42px !important;
+        gap:6px !important;
+        font-size:11.5px !important;
+    }
+
+    .bill-btn-arrow{
+        font-size:15px !important;
+    }
+}
+
+@media(max-width:360px){
+    .check-bills-wrap{
+        gap:7px !important;
+        padding-left:8px !important;
+        padding-right:8px !important;
+    }
+
+    .bill-info-text{
+        font-size:10.5px;
+        line-height:1.3;
+    }
+
+    .bill-info-text i{
+        font-size:16px;
+    }
+
+    .hero-check-bills{
+        flex-basis:106px !important;
+        width:106px !important;
+        min-width:106px !important;
+        height:40px !important;
+        padding:0 8px !important;
+        font-size:10.5px !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <a href="#" class="logo" style="display: flex; align-items: center;">
+        <img src="logo.png" alt="Elaria Caterers" class="elaria-img-logo">
+    </a>
+
+    <nav class="nav" id="nav">
+
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#about">How It Works</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#contact">Contact Us</a>
+
+    </nav>
+
+    <button
+        class="top-book"
+        onclick="scrollToBooking()"
+    >
+        Book Your Seat
+    </button>
+
+    <button
+        class="menu-btn"
+        onclick="toggleMenu()"
+    >
+        ☰
+    </button>
+
+</header>
+
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Start Your Career in<br>
+            <span>Catering</span>
+            Industry
+        </h1>
+
+        <p>
+            Book your seat and get hired for exciting<br>
+            catering jobs in events, weddings and parties.
+        </p>
+
+        <div class="highlights">
+
+            <div>
+                <strong>▣</strong>
+                <span>Daily Job Updates</span>
+            </div>
+
+            <div>
+                <strong>♙</strong>
+                <span>Flexible Work</span>
+            </div>
+
+            <div>
+                <strong>✓</strong>
+                <span>100% Safe & Trusted</span>
+            </div>
+
+        </div>
+
+        <button
+            class="main-btn"
+            onclick="scrollToBooking()"
+        >
+            Book Your Seat Now
+            <span>→</span>
+        </button>
+
+    </div>
+
+    <div class="hero-image"></div>
+
+</section>
+
+<div class="check-bills-wrap">
+    <div class="bill-info-text">
+        <i class="ri-file-list-3-line"></i>
+        <span>View Your Complete Bill and Payment Details</span>
+    </div>
+
+    <a href="bill.html" target="_self" class="hero-check-bills">
+        <span class="bill-btn-text">Check Bills</span>
+        <span class="bill-btn-arrow">→</span>
+    </a>
+</div>
+
+
+<section class="content-area">
+
+    <div class="left-content">
+
+        <section id="benefits">
+
+            <h2>Why Join With Us?</h2>
+
+            <div class="benefits">
+
+                <article class="benefit-card">
+
+                    <div class="benefit-icon">▣</div>
+
+                    <div>
+                        <h3>Regular Jobs</h3>
+
+                        <p>
+                            Get regular job opportunities in your local areas.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <div class="benefit-icon">♙</div>
+
+                    <div>
+                        <h3>Good Earnings</h3>
+
+                        <p>
+                            Earn well with tips and attractive payment.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <div class="benefit-icon">◉</div>
+
+                    <div>
+                        <h3>Skill Growth</h3>
+
+                        <p>
+                            Learn, improve and grow in the catering field.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <div class="benefit-icon">♧</div>
+
+                    <div>
+                        <h3>Easy Booking</h3>
+
+                        <p>
+                            Simple seat booking and quick confirmation.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section class="jobs-section" id="jobs">
+
+            <div class="section-title">
+
+                <h2>Available Job Slots</h2>
+
+                <a
+                    href="#"
+                    onclick="showAllJobs(event)"
+                >
+                    View All
+                </a>
+
+            </div>
+
+            <div id="jobList"></div>
+
+        </section>
+
+    </div>
+
+
+    <aside
+        class="booking-card"
+        id="booking"
+    >
+
+        <div class="booking-title">
+            ♙
+            <span>Book Your Seat</span>
+        </div>
+
+        <form id="bookingForm">
+
+            <label>
+
+                <span>▣</span>
+
+                <input
+                    id="siteName"
+                    type="text"
+                    placeholder="Site Name"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+
+                <span>⌖</span>
+
+                <input
+                    id="place"
+                    type="text"
+                    placeholder="Your Place"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+
+                <span>♙</span>
+
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Your Name"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+
+                <span>↕</span>
+
+                <input
+                    id="height"
+                    type="number"
+                    placeholder="Height (cm)"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+
+                <span>♙</span>
+
+                <input
+                    id="age"
+                    type="number"
+                    placeholder="Age"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+
+                <span>⌕</span>
+
+                <input
+                    id="phone"
+                    type="tel"
+                    placeholder="Phone Number"
+                    required
+                >
+
+            </label>
+
+
+            <button
+                class="submit-btn"
+                type="submit"
+            >
+                Book Seat Now
+            </button>
+
+
+            <p class="safe">
+                🔒 Your information is safe with us and only used for booking confirmation.
+            </p>
+
+
+            <p
+                id="successMessage"
+                class="success"
+            ></p>
+
+        </form>
+
+    </aside>
+
+</section>
+
+
+<section
+    class="about-section"
+    id="about"
+>
+
+    <h2>How It Works</h2>
+
+    <div class="steps">
+
+        <div>
+
+            <b>01</b>
+
+            <h3>Choose a Job</h3>
+
+            <p>
+                Find a catering job that matches your location and date.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <b>02</b>
+
+            <h3>Book Your Seat</h3>
+
+            <p>
+                Enter your details and reserve your seat for the job.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <b>03</b>
+
+            <h3>Get Confirmation</h3>
+
+            <p>
+                Our team confirms your booking and shares the details.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <b>04</b>
+
+            <h3>Attend the Job</h3>
+
+            <p>
+                Reach the location on time and complete your work.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="stats-strip" aria-label="Elaria Caterers statistics">
+    <div class="stat-item">
+        <i class="ri-group-line"></i>
+        <div>
+            <strong>5000+</strong>
+            <span>HAPPY MEMBERS</span>
+        </div>
+    </div>
+
+    <div class="stat-item">
+        <i class="ri-briefcase-4-line"></i>
+        <div>
+            <strong>1500+</strong>
+            <span>JOBS COMPLETED</span>
+        </div>
+    </div>
+
+    <div class="stat-item">
+        <i class="ri-emotion-happy-line"></i>
+        <div>
+            <strong>99%</strong>
+            <span>SATISFACTION RATE</span>
+        </div>
+    </div>
+
+    <div class="stat-item">
+        <i class="ri-shield-star-line"></i>
+        <div>
+            <strong>100%</strong>
+            <span>SAFE &amp; TRUSTED</span>
+        </div>
+    </div>
+</section>
+
+</main>
+
+
+<footer id="contact">
+
+    <div class="footer-brand">
+
+        <a href="#" class="logo" style="display: flex; align-items: center;">
+
+            <img src="logo.png" alt="Elaria Caterers" class="elaria-img-logo">
+
+        </a>
+
+        <p>
+            Join catering jobs and build your career with us.
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <h3>Quick Links</h3>
+
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#jobs">Jobs</a>
+        <a href="#benefits">Benefits</a>
+
+    </div>
+
+
+    <div>
+
+        <h3>Contact Us</h3>
+
+        <p>
+            ☎ +91 8590844581<br>
+            ☎ +91 8891905770
+        </p>
+
+        <p>
+            ✉ elariacaterers@gmail.com
+        </p>
+
+        <p>
+            ⌖ Palakkad, Kerala, India
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <h3>Connect With Us</h3>
+
+        <div class="socials">
+
+            <a
+                href="https://www.instagram.com/_cater.mate_?igsi=MW84MzcxbXZicWZ6Mw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+            >
+                <i class="ri-instagram-line"></i>
+            </a>
+
+            <a
+                href="mailto:elariacaterers@gmail.com"
+                aria-label="Email"
+            >
+                <i class="ri-mail-line"></i>
+            </a>
+
+            <a
+                href="https://wa.me/918891905770"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+            >
+                <i class="ri-whatsapp-line"></i>
+            </a>
+
+        </div>
+
+
+        <a
+            href="#"
+            class="footer-admin-btn"
+            onclick="openAdmin(event)"
+        >
+            Thanks For Visiting
+        </a>
+
+    </div>
+
+
+    <div class="copyright">
+        © 2026 Elaria Caterers. All Rights Reserved.
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+
+<!-- CaterMate: music starts 2 seconds after entering the website -->
+<audio id="caterMateMusic" preload="auto" loop>
+    <source src="music_placeholder.wav" type="audio/mpeg">
+</audio>
+
+<script>
+(function () {
+    const music = document.getElementById("caterMateMusic");
+    if (!music) return;
+
+    let started = false;
+
+    function playMusic() {
+        if (started) return;
+
+        const promise = music.play();
+
+        if (promise && typeof promise.then === "function") {
+            promise.then(function () {
+                started = true;
+            }).catch(function () {
+                // Browser autoplay may be blocked until user interaction.
+            });
+        }
+    }
+
+    window.addEventListener("load", function () {
+        setTimeout(playMusic, 2000);
+    });
+
+    // Fallback if the browser blocks autoplay with sound.
+    ["click", "touchstart", "keydown"].forEach(function (eventName) {
+        document.addEventListener(eventName, playMusic, {
+            once: true,
+            passive: true
+        });
+    });
+})();
+</script>
+
+
+<a href="admin.html" style="display:none">Admin</a>
+</body>
+</html>

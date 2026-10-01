@@ -1,0 +1,4151 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Poppins,Arial,sans-serif;
+    color:#10232d;
+    background:#fff;
+}
+
+button,
+a{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:0;
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+    height:68px;
+    background:#06242d;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    padding:0 5.2%;
+    gap:35px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:#fff;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:23px;
+    font-weight:700;
+    line-height:1;
+}
+
+.logo b{
+    color:#ffb000;
+}
+
+.logo-icon{
+    font-size:29px;
+    color:#ffb000;
+}
+
+.logo small{
+    display:block;
+    font-size:9px;
+    font-weight:400;
+    margin-top:5px;
+    color:#dce5e8;
+}
+
+.nav{
+    display:flex;
+    gap:34px;
+    margin-left:auto;
+}
+
+.nav a{
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    padding:24px 0;
+}
+
+.nav a:hover,
+.nav a.active{
+    color:#ffb000;
+    border-bottom:2px solid #ffb000;
+}
+
+.top-book,
+.main-btn,
+.submit-btn{
+    background:#ffae00;
+    color:#101c22;
+    font-weight:700;
+    border-radius:28px;
+}
+
+.top-book{
+    padding:12px 29px;
+    margin-left:5px;
+}
+/* ================= ALWAYS-ON MICRO ANIMATIONS ================= */
+
+/* Gentle floating effect for the three highlight icons */
+.highlights div:nth-child(1) strong{
+    animation:iconFloat 2.8s ease-in-out infinite;
+}
+
+.highlights div:nth-child(2) strong{
+    animation:iconFloat 2.8s ease-in-out .35s infinite;
+}
+
+.highlights div:nth-child(3) strong{
+    animation:iconFloat 2.8s ease-in-out .7s infinite;
+}
+
+/* Soft attention pulse for the main booking button */
+.main-btn{
+    animation:buttonPulse 2.6s ease-in-out infinite;
+}
+
+/* Small continuous glow for Check Bills */
+.hero-check-bills{
+    animation:checkBillsPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes iconFloat{
+    0%,100%{
+        transform:translateY(0) scale(1);
+    }
+    50%{
+        transform:translateY(-4px) scale(1.06);
+    }
+}
+
+@keyframes buttonPulse{
+    0%,100%{
+        transform:scale(1);
+        box-shadow:0 5px 16px rgba(0,0,0,.12);
+    }
+    50%{
+        transform:scale(1.025);
+        box-shadow:0 8px 23px rgba(0,0,0,.20);
+    }
+}
+
+@keyframes checkBillsPulse{
+    0%,100%{
+        transform:scale(1);
+        box-shadow:0 6px 18px rgba(0,0,0,.20);
+    }
+    50%{
+        transform:scale(1.035);
+        box-shadow:0 8px 23px rgba(255,174,0,.30);
+    }
+}
+
+/* ================= CHECK BILLS BUTTON ================= */
+
+.hero-check-bills{
+    position:absolute;
+    right:5.2%;
+    bottom:22px;
+    z-index:10;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    width:126px;
+    min-width:126px;
+    padding:10px 14px;
+    background:rgba(255,255,255,.97);
+    color:#06242d;
+    border:2px solid #ffae00;
+    border-radius:22px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.1px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    box-shadow:0 6px 18px rgba(0,0,0,.20);
+}
+
+.hero-check-bills::after{
+    content:"→";
+    display:inline-block;
+    color:#ffae00;
+    font-size:15px;
+    font-weight:800;
+    transition:transform .25s ease;
+}
+
+.hero-check-bills:hover{
+    background:#ffae00;
+    color:#06242d;
+    transform:translateY(-3px);
+    box-shadow:0 9px 22px rgba(0,0,0,.24);
+}
+
+.hero-check-bills:hover::after{
+    color:#06242d;
+    transform:translateX(3px);
+}
+
+@media (max-width:900px){
+    .hero-check-bills{
+        right:4%;
+        bottom:18px;
+        width:108px;
+        min-width:108px;
+        padding:8px 10px;
+        font-size:11px;
+        border-radius:18px;
+        gap:5px;
+    }
+}
+
+@media(max-width:700px){
+    /* Compact Check Bills button for phones */
+    .hero-check-bills{
+        right:4%;
+        bottom:18px;
+        width:104px;
+        min-width:104px;
+        padding:8px 9px;
+        font-size:10.5px;
+        border-width:1.5px;
+        border-radius:17px;
+    }
+
+    .hero-check-bills::after{
+        font-size:13px;
+    }
+}
+
+
+
+.menu-btn{
+    display:none;
+    background:none;
+    color:#fff;
+    font-size:26px;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+    position:relative;
+    min-height:520px;
+    display:block;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.78) 0%,
+            rgba(0,0,0,.58) 34%,
+            rgba(0,0,0,.18) 62%,
+            rgba(0,0,0,.05) 100%
+        ),
+        url("catering-team.jpg") center center / cover no-repeat;
+}
+
+.hero-content{
+    width:58%;
+    min-height:520px;
+    padding:82px 0 55px 5.2%;
+    background:none;
+    position:relative;
+    z-index:3;
+    color:#fff;
+}
+
+.hero-content h1{
+    color:#fff;
+    font-size:48px;
+    line-height:1.18;
+    margin-bottom:18px;
+    text-shadow:0 2px 10px rgba(0,0,0,.28);
+}
+
+/* ================= HERO HEADING ANIMATION ================= */
+
+.hero-content h1{
+    animation:heroTitleIn .85s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero-content h1 span{
+    color:#ffb000;
+    display:inline-block;
+    animation:heroAccentIn 1s .18s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes heroTitleIn{
+    from{
+        opacity:0;
+        transform:translateY(24px);
+        filter:blur(5px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+        filter:blur(0);
+    }
+}
+
+@keyframes heroAccentIn{
+    from{
+        opacity:0;
+        transform:translateX(-16px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion:reduce){
+    .hero-content h1,
+    .hero-content h1 span,
+    .highlights strong,
+    .main-btn,
+    .hero-check-bills{
+        animation:none !important;
+    }
+}
+
+.hero-content>p{
+    color:#fff;
+    font-size:17px;
+    line-height:1.65;
+    margin-bottom:30px;
+    text-shadow:0 1px 6px rgba(0,0,0,.25);
+}
+
+.highlights{
+    display:flex;
+    gap:0;
+    margin-bottom:30px;
+}
+
+.highlights div{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    padding:0 25px;
+    border-right:1px solid rgba(255,255,255,.42);
+}
+
+.highlights div:first-child{
+    padding-left:0;
+}
+
+.highlights div:last-child{
+    border:0;
+}
+
+.highlights strong{
+    font-size:23px;
+    color:#ffb000;
+}
+
+.highlights span{
+    font-size:10px;
+    font-weight:600;
+    text-align:center;
+    color:#fff;
+}
+
+.main-btn{
+    padding:12px 28px;
+    font-size:14px;
+}
+
+.main-btn span{
+    font-size:18px;
+    margin-left:8px;
+}
+
+.hero-image{
+    display:none !important;
+}
+
+
+/* ================= CONTENT ================= */
+
+.content-area{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 390px;
+    gap:25px;
+    padding:16px 5.2% 28px;
+    border-top:1px solid #eee;
+    background:#fbfcfc;
+}
+
+h2{
+    font-size:17px;
+    margin:0 0 13px;
+}
+
+
+/* ================= BENEFITS ================= */
+
+.benefits{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.benefit-card{
+    background:#fff;
+    border:1px solid #e5e8e9;
+    border-radius:10px;
+    padding:15px 12px;
+    display:flex;
+    gap:10px;
+    box-shadow:0 3px 10px #00000008;
+}
+
+.benefit-icon{
+    min-width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#fff5df;
+    color:#ffad00;
+    display:grid;
+    place-items:center;
+    font-size:20px;
+}
+
+.benefit-card h3{
+    font-size:12px;
+    margin:1px 0 5px;
+}
+
+.benefit-card p{
+    font-size:9px;
+    line-height:1.55;
+    color:#59666c;
+}
+
+
+/* ================= JOBS ================= */
+
+.jobs-section{
+    margin-top:17px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.section-title a{
+    font-size:12px;
+    color:#2482bf;
+    text-decoration:none;
+}
+
+.job-card{
+    display:flex;
+    align-items:center;
+    background:#fff;
+    border:1px solid #000;
+    border-radius:10px;
+    padding:8px 12px;
+    margin-bottom:9px;
+    box-shadow:0 2px 7px #00000008;
+    gap:13px;
+
+    /* Highlight animation */
+    transition:
+        background .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease,
+        transform .35s ease;
+}
+
+
+
+/* ================= JOB CARD HOVER ================= */
+.job-card:hover{
+    background:#fff1b8;
+    border-color:#ffae00;
+    box-shadow:0 0 0 2px rgba(255,174,0,.22), 0 8px 20px rgba(255,174,0,.16);
+    transform:translateY(-2px);
+}
+
+.job-card:hover .job-info h3,
+.job-card:hover .job-info p,
+.job-card:hover .job-meta,
+.job-card:hover .job-pay,
+.job-card:hover .job-pay strong{
+    color:#06242d;
+}
+
+/* ================= YELLOW JOB HIGHLIGHT ================= */
+
+/* Highlight shown after tapping the locked "Click Book Seat" area. */
+.job-card.job-highlight{
+
+
+    background:#fff1b8 !important;
+
+    border-color:#ffae00 !important;
+
+    box-shadow:
+        0 0 0 2px rgba(255,174,0,.25),
+        0 8px 20px rgba(255,174,0,.18);
+
+    transform:translateY(-2px);
+
+}
+
+
+/* Make everything inside highlighted card visible */
+
+.job-card.job-highlight .job-info h3,
+.job-card.job-highlight .job-info p,
+.job-card.job-highlight .job-meta,
+.job-card.job-highlight .job-pay,
+.job-card.job-highlight .job-pay strong{
+    color:#06242d;
+}
+
+
+.job-card img{
+    width:138px;
+    height:65px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.job-info{
+    flex:1;
+}
+
+.job-info h3{
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.job-meta{
+    display:flex;
+    gap:17px;
+    font-size:9px;
+    color:#50616a;
+}
+
+.job-info>p{
+    font-size:9px;
+    margin-top:7px;
+    color:#65727a;
+}
+
+.job-pay{
+    min-width:105px;
+    text-align:right;
+    color:#4c5960;
+    font-size:11px;
+}
+
+.job-pay strong{
+    color:#159447;
+    font-size:14px;
+}
+
+
+/* ================= BOOK SEAT BUTTON ================= */
+
+.job-pay button{
+    display:block;
+    background:#06242d;
+    color:#fff;
+    border-radius:6px;
+    padding:8px 20px;
+    margin:9px 0 0 auto;
+    font-size:10px;
+    font-weight:600;
+    transition:.25s ease;
+}
+
+.job-pay button:hover{
+    background:#ffae00;
+    color:#06242d;
+}
+
+
+/* ================= SEATS FULL ================= */
+
+.job-pay button:disabled,
+.job-pay .seat-full-btn{
+    background:#b8bec1;
+    color:#fff;
+    cursor:not-allowed;
+    opacity:.85;
+}
+
+.job-pay button:disabled:hover,
+.job-pay .seat-full-btn:hover{
+    background:#b8bec1;
+    color:#fff;
+    transform:none;
+}
+
+.boys-full{
+    color:#d33 !important;
+    font-weight:700;
+}
+
+
+/* ================= LOCATION BUTTON ================= */
+
+.location-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    margin-top:7px;
+    padding:5px 9px;
+    background:#fff5df;
+    color:#d88d00;
+    border-radius:5px;
+    text-decoration:none;
+    font-size:9px;
+    font-weight:600;
+    transition:.25s ease;
+}
+
+.location-btn:hover{
+    background:#ffae00;
+    color:#06242d;
+}
+
+
+/* ================= BOOKING ================= */
+
+.booking-card{
+    background:#fff;
+    border:1px solid #dce1e3;
+    border-radius:10px;
+    box-shadow:0 4px 16px #0000000d;
+    overflow:hidden;
+    align-self:start;
+    position:sticky;
+    top:83px;
+}
+
+.booking-title{
+    background:#06242d;
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    padding:15px 22px;
+}
+
+.booking-title:first-letter{
+    color:#ffae00;
+}
+
+.booking-card form{
+    padding:12px 20px;
+}
+
+.booking-card label{
+    height:37px;
+    border:1px solid #dfe3e5;
+    border-radius:6px;
+    display:flex;
+    align-items:center;
+    margin-bottom:9px;
+    overflow:hidden;
+}
+
+.booking-card label>span{
+    width:36px;
+    text-align:center;
+    color:#68777d;
+}
+
+.booking-card input,
+.booking-card select{
+    border:0;
+    outline:0;
+    width:100%;
+    height:100%;
+    font-size:11px;
+    font-family:inherit;
+    color:#26363d;
+    background:#fff;
+}
+
+.booking-card textarea{
+    width:100%;
+    height:64px;
+    border:1px solid #dfe3e5;
+    border-radius:6px;
+    padding:10px;
+    font-family:inherit;
+    font-size:10px;
+    resize:none;
+    outline:0;
+    margin-bottom:9px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:11px;
+    font-size:12px;
+}
+
+.safe{
+    text-align:center;
+    color:#758087;
+    font-size:8px;
+    margin:12px 0 4px;
+}
+
+.success{
+    text-align:center;
+    color:#159447;
+    font-size:10px;
+    font-weight:600;
+    min-height:15px;
+}
+
+
+/* ================= LOCKED BOOKING FORM ================= */
+
+.booking-card.form-locked{
+    cursor:pointer;
+}
+
+
+/* Blur actual form */
+
+.booking-card.form-locked form{
+    filter:blur(2px);
+    pointer-events:none;
+    user-select:none;
+}
+
+
+/* Transparent overlay */
+
+.booking-card.form-locked::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    top:68px;
+    bottom:0;
+
+    z-index:20;
+
+    border-radius:0 0 10px 10px;
+
+    background:rgba(210,220,223,.25);
+
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+
+    pointer-events:auto;
+}
+
+
+/* CLICK BOOK SEAT BOX */
+
+.booking-card.form-locked::before{
+
+    content:"♙  Click Book Seat";
+
+    position:absolute;
+
+    left:50%;
+    top:calc(68px + (100% - 68px)/2);
+
+    transform:translate(-50%,-50%);
+
+    z-index:21;
+
+    width:210px;
+    min-height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0 18px;
+
+    border:1px solid rgba(255,255,255,.72);
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.55);
+
+    color:#06242d;
+
+    font-size:15px;
+    font-weight:700;
+
+    text-align:center;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,.12);
+
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+
+    pointer-events:none;
+}
+
+
+/* Normal form */
+
+.booking-card:not(.form-locked)::before,
+.booking-card:not(.form-locked)::after{
+    display:none;
+}
+
+
+/* ================= HOW IT WORKS ================= */
+
+.about-section{
+    padding:55px 5.2%;
+    background:#fff;
+    text-align:center;
+}
+
+.about-section h2{
+    font-size:28px;
+    margin-bottom:30px;
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.steps div{
+    padding:20px;
+}
+
+.steps b{
+    display:grid;
+    place-items:center;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#fff1d0;
+    color:#e99a00;
+    margin:0 auto 12px;
+}
+
+.steps h3{
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.steps p{
+    font-size:11px;
+    color:#6b777b;
+    line-height:1.6;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#06242d;
+    color:#fff;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1.2fr 1fr;
+    gap:35px;
+    padding:32px 5.2% 55px;
+    position:relative;
+}
+
+footer .logo{
+    margin-bottom:13px;
+}
+
+footer>div>h3{
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+footer p,
+footer>div>a{
+    display:block;
+    color:#d1dbde;
+    font-size:10px;
+    text-decoration:none;
+    margin:7px 0;
+}
+
+
+/* ================= SOCIAL MEDIA ================= */
+
+.socials{
+    display:flex;
+    gap:12px;
+    margin-top:5px;
+}
+
+.socials a{
+    display:grid;
+    place-items:center;
+
+    width:38px;
+    height:38px;
+
+    border:2px solid #61747b;
+    border-radius:50%;
+
+    color:#fff;
+    text-decoration:none;
+
+    font-size:20px;
+
+    transition:.3s ease;
+}
+
+.socials a:hover{
+    background:#ffae00;
+    border-color:#ffae00;
+    color:#06242d;
+    transform:translateY(-3px);
+}
+
+
+/* ================= FOOTER ADMIN ================= */
+
+.footer-admin-btn{
+    display:inline-block !important;
+
+    width:auto;
+
+    margin-top:16px !important;
+
+    padding:6px 14px;
+
+    background:#101c22;
+
+    color:white !important;
+
+    border-radius:16px;
+
+    font-size:9px !important;
+
+    font-weight:700;
+
+    text-decoration:none;
+
+    transition:.25s ease;
+}
+
+.footer-admin-btn:hover{
+
+    transform:translateY(-2px);
+}
+
+
+/* ================= COPYRIGHT ================= */
+
+.copyright{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    border-top:1px solid #1b3b43;
+    text-align:center;
+    padding:10px;
+    font-size:9px;
+    color:#c5d0d3;
+}
+
+
+/* ================= TABLET ================= */
+
+@media(max-width:1000px){
+
+    .header{
+        padding:0 3%;
+    }
+
+    .nav{
+        gap:18px;
+    }
+
+    .content-area{
+        grid-template-columns:1fr;
+    }
+
+    .booking-card{
+        position:relative;
+        top:auto;
+    }
+
+    .hero{
+        min-height:500px;
+        background-position:center top;
+    }
+
+    .hero-content{
+        width:70%;
+        min-height:500px;
+        padding:65px 5% 45px;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .benefits{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    footer{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:700px){
+
+    .header{
+        height:62px;
+    }
+
+    .nav{
+        display:none;
+        position:absolute;
+        top:62px;
+        left:0;
+        right:0;
+        background:#06242d;
+        flex-direction:column;
+        gap:0;
+        padding:10px 25px;
+    }
+
+    .nav.show{
+        display:flex;
+    }
+
+    .nav a{
+        padding:12px;
+    }
+
+    .top-book{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+        margin-left:auto;
+    }
+
+    .hero{
+        min-height:560px;
+        background-position:62% top;
+    }
+
+    .hero-content{
+        width:100%;
+        min-height:560px;
+
+        padding:55px 7% 40px;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0,0,0,.76) 0%,
+                rgba(0,0,0,.48) 58%,
+                rgba(0,0,0,.12) 100%
+            );
+    }
+
+    .hero-content h1{
+        font-size:31px;
+        line-height:1.18;
+        margin-bottom:14px;
+    }
+
+    .hero-content>p{
+        font-size:13px;
+        line-height:1.65;
+        margin-bottom:25px;
+    }
+
+    .highlights{
+        margin:20px 0 26px;
+    }
+
+    .highlights div{
+        flex:1;
+        padding:0 8px;
+    }
+
+    .highlights strong{
+        font-size:20px;
+    }
+
+    .highlights span{
+        font-size:8px;
+    }
+
+    .main-btn{
+        font-size:13px;
+        padding:13px 21px;
+    }
+
+    .content-area{
+        padding:24px 5%;
+    }
+
+    /* Leave space below the sticky header when #jobs is targeted. */
+    #jobs{
+        scroll-margin-top:72px;
+    }
+
+    .benefits{
+        grid-template-columns:1fr;
+    }
+
+    .job-card{
+        align-items:flex-start;
+    }
+
+    .job-card img{
+        width:95px;
+        height:70px;
+    }
+
+    .job-meta{
+        flex-direction:column;
+        gap:3px;
+    }
+
+    .job-pay{
+        min-width:75px;
+    }
+
+    .job-pay button{
+        padding:7px 10px;
+    }
+
+    .location-btn{
+        font-size:8px;
+        padding:5px 7px;
+    }
+
+    .steps{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .about-section{
+        padding:40px 5%;
+    }
+
+    footer{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .logo{
+        font-size:19px;
+    }
+
+
+    /* Mobile locked booking */
+
+    .booking-card{
+        position:relative;
+        top:auto;
+    }
+
+    .booking-card.form-locked::after{
+
+        top:62px;
+
+        background:
+            rgba(210,220,223,.25);
+
+        backdrop-filter:blur(3px);
+        -webkit-backdrop-filter:blur(3px);
+
+    }
+
+
+    .booking-card.form-locked::before{
+
+        top:
+            calc(
+                62px +
+                (100% - 62px)/2
+            );
+
+        width:185px;
+
+        min-height:52px;
+
+        font-size:14px;
+
+        backdrop-filter:blur(6px);
+        -webkit-backdrop-filter:blur(6px);
+
+    }
+
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media(max-width:480px){
+
+    .hero{
+        min-height:535px;
+        background-position:64% top;
+    }
+
+    .hero-content{
+        min-height:535px;
+        padding:42px 6% 35px;
+    }
+
+    .hero-content h1{
+        font-size:27px;
+    }
+
+    .hero-content>p{
+        font-size:12px;
+    }
+
+    .highlights div{
+        padding:0 4px;
+    }
+
+    .highlights span{
+        font-size:8px;
+    }
+
+    .main-btn{
+        font-size:12px;
+        padding:12px 18px;
+    }
+
+    .job-card{
+        flex-wrap:wrap;
+    }
+
+    .job-info{
+        min-width:calc(100% - 110px);
+    }
+
+    .job-pay{
+        margin-left:auto;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    footer{
+        grid-template-columns:1fr;
+    }
+
+    .socials{
+        margin-bottom:10px;
+    }
+
+}
+
+
+/* ================= LARGE SCREEN ================= */
+
+@media(min-width:1400px){
+
+    .hero{
+        min-height:520px;
+    }
+
+}
+
+/* ================= ADMIN PASSWORD MODAL ================= */
+.admin-password-modal{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.58);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .18s ease, visibility .18s ease;
+}
+
+.admin-password-modal.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.admin-password-box{
+    width:min(390px, 100%);
+    background:#fff;
+    border-radius:16px;
+    padding:28px;
+    position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    transform:translateY(10px) scale(.98);
+    transition:transform .18s ease;
+    text-align:center;
+}
+
+.admin-password-modal.show .admin-password-box{
+    transform:translateY(0) scale(1);
+}
+
+.admin-password-close{
+    position:absolute;
+    top:10px;
+    right:12px;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#f1f3f4;
+    color:#333;
+    font-size:22px;
+    line-height:1;
+}
+
+.admin-password-icon{
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.admin-password-box h3{
+    margin:0 0 6px;
+    color:#06242d;
+    font-size:20px;
+}
+
+.admin-password-box > p{
+    margin:0 0 20px;
+    color:#68777d;
+    font-size:12px;
+}
+
+.admin-password-field{
+    display:block;
+    text-align:left;
+}
+
+.admin-password-field span{
+    display:block;
+    margin-bottom:6px;
+    color:#26363d;
+    font-size:12px;
+    font-weight:600;
+}
+
+.admin-password-field input{
+    width:100%;
+    height:44px;
+    padding:0 13px;
+    border:1px solid #dfe3e5;
+    border-radius:8px;
+    outline:none;
+    font-family:inherit;
+    font-size:13px;
+}
+
+.admin-password-field input:focus{
+    border-color:#ffae00;
+    box-shadow:0 0 0 3px rgba(255,174,0,.15);
+}
+
+.admin-password-submit{
+    width:100%;
+    height:44px;
+    margin-top:12px;
+    border-radius:8px;
+    background:#ffae00;
+    color:#06242d;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+}
+
+.admin-password-submit:hover{
+    background:#06242d;
+    color:#fff;
+}
+
+.admin-password-error{
+    min-height:17px;
+    margin:7px 0 0 !important;
+    color:#d93636 !important;
+    font-size:11px !important;
+}
+
+
+/* ================= INVOLVED JOB ================= */
+.job-card.job-involved{
+    border-color:#159447 !important;
+    box-shadow:0 0 0 2px rgba(21,148,71,.12), 0 5px 15px rgba(21,148,71,.10);
+}
+
+.job-card.job-involved:hover{
+    background:#f1fff6;
+    border-color:#159447 !important;
+    box-shadow:0 0 0 2px rgba(21,148,71,.18), 0 8px 20px rgba(21,148,71,.14);
+}
+
+.involved-badge{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    min-width:125px;
+    margin-top:9px;
+    padding:8px 12px;
+    border-radius:6px;
+    background:#e9f9ef;
+    color:#159447;
+    border:1px solid #9cddb5;
+    font-size:10px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.involved-badge i{
+    font-size:14px;
+}
+
+/* ================= MOBILE JOB CARD IMAGE ================= */
+/* Keep job details first and show the job image larger at the bottom on phones. */
+@media(max-width:700px){
+    .job-card{
+        display:grid;
+        grid-template-columns:1fr;
+        align-items:stretch;
+        gap:10px;
+        padding:10px;
+    }
+
+    .job-card .job-card-image,
+    .job-card > img{
+        order:1;
+    }
+
+    .job-card .job-info{
+        order:2;
+        min-width:0;
+    }
+
+    .job-card .job-pay{
+        order:3;
+        min-width:0;
+        width:100%;
+        margin-left:0;
+        text-align:left;
+        display:flex;
+        align-items:center;
+        gap:8px;
+        flex-wrap:wrap;
+    }
+
+    .job-card .job-pay strong{
+        font-size:15px;
+    }
+
+    .job-card .job-actions{
+        margin-left:auto;
+    }
+
+    .job-card .job-card-image,
+    .job-card > img{
+        order:1;
+        width:100%;
+        height:190px;
+        min-height:190px;
+        object-fit:cover;
+        border-radius:9px;
+        display:block;
+    }
+}
+
+@media(max-width:480px){
+    .job-card{
+        padding:9px;
+        gap:9px;
+    }
+
+    .job-card .job-card-image,
+    .job-card > img{
+        width:100%;
+        height:175px;
+        min-height:175px;
+        border-radius:8px;
+    }
+}
+
+/* =========================================================
+   CATERMATE VARIETY ANIMATION PACK
+   Different sections use different subtle animations.
+   Existing HTML / JS functionality is unchanged.
+   ========================================================= */
+
+/* Header: soft slide + logo glow */
+.header{
+    animation:headerDrop .7s cubic-bezier(.2,.8,.25,1) both;
+}
+
+.logo-icon{
+    animation:logoFloat 2.6s ease-in-out infinite;
+    transform-origin:center;
+}
+
+.logo b{
+    background:linear-gradient(90deg,#ffae00,#ffd15a,#ffae00);
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:logoShine 3.5s linear infinite;
+}
+
+@keyframes headerDrop{
+    from{opacity:0;transform:translateY(-18px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes logoFloat{
+    0%,100%{transform:translateY(0) rotate(0)}
+    50%{transform:translateY(-3px) rotate(-4deg)}
+}
+
+@keyframes logoShine{
+    to{background-position:200% center}
+}
+
+/* Hero paragraph: gentle breathing */
+.hero-content>p{
+    animation:heroParagraph 1s .35s ease both;
+}
+
+@keyframes heroParagraph{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* Hero highlights: each item enters differently */
+.highlights div{
+    animation:highlightIn .75s ease both;
+}
+
+.highlights div:nth-child(1){animation-delay:.45s}
+.highlights div:nth-child(2){animation-delay:.58s}
+.highlights div:nth-child(3){animation-delay:.71s}
+
+@keyframes highlightIn{
+    from{opacity:0;transform:translateY(16px) scale(.94)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Benefits: floating cards + rotating icons */
+.benefit-card{
+    animation:cardRise .8s cubic-bezier(.2,.75,.25,1) both;
+    transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+
+.benefit-card:nth-child(1){animation-delay:.08s}
+.benefit-card:nth-child(2){animation-delay:.18s}
+.benefit-card:nth-child(3){animation-delay:.28s}
+.benefit-card:nth-child(4){animation-delay:.38s}
+
+.benefit-card:hover{
+    transform:translateY(-7px) rotate(.4deg);
+    box-shadow:0 12px 28px rgba(6,36,45,.13);
+    border-color:#ffae00;
+}
+
+.benefit-icon{
+    animation:benefitIcon 3.2s ease-in-out infinite;
+}
+
+.benefit-card:nth-child(2) .benefit-icon{animation-delay:.45s}
+.benefit-card:nth-child(3) .benefit-icon{animation-delay:.9s}
+.benefit-card:nth-child(4) .benefit-icon{animation-delay:1.35s}
+
+@keyframes cardRise{
+    from{opacity:0;transform:translateY(24px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes benefitIcon{
+    0%,100%{transform:translateY(0) rotate(0)}
+    50%{transform:translateY(-5px) rotate(5deg)}
+}
+
+/* Section titles: moving underline */
+.jobs-section .section-title h2,
+.about-section>h2,
+#benefits>h2{
+    position:relative;
+    display:inline-block;
+}
+
+.jobs-section .section-title h2::after,
+.about-section>h2::after,
+#benefits>h2::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:38px;
+    height:3px;
+    border-radius:3px;
+    background:#ffae00;
+    animation:titleLine 2.2s ease-in-out infinite;
+}
+
+@keyframes titleLine{
+    0%,100%{width:28px;opacity:.65}
+    50%{width:72px;opacity:1}
+}
+
+/* Job cards: staggered entrance + subtle moving lift */
+.job-card{
+    animation:jobSlideIn .75s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.job-card:nth-child(1){animation-delay:.08s}
+.job-card:nth-child(2){animation-delay:.18s}
+.job-card:nth-child(3){animation-delay:.28s}
+.job-card:nth-child(4){animation-delay:.38s}
+.job-card:nth-child(5){animation-delay:.48s}
+.job-card:nth-child(n+6){animation-delay:.58s}
+
+.job-card img{
+    transition:transform .5s ease,filter .5s ease;
+}
+
+.job-card:hover img{
+    transform:scale(1.035);
+    filter:saturate(1.08);
+}
+
+.job-card .job-pay strong{
+    animation:priceGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes jobSlideIn{
+    from{opacity:0;transform:translateX(-22px)}
+    to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes priceGlow{
+    0%,100%{transform:scale(1);opacity:1}
+    50%{transform:scale(1.045);opacity:.82}
+}
+
+/* Location button: tiny arrow-like movement on hover */
+.location-btn:hover{
+    transform:translateX(4px);
+    box-shadow:0 5px 14px rgba(255,174,0,.2);
+}
+
+/* Booking panel: floating shadow + title shimmer */
+.booking-card{
+    animation:bookingFloat 4s ease-in-out infinite;
+}
+
+.booking-title{
+    background:linear-gradient(110deg,#06242d 25%,#0d3944 50%,#06242d 75%);
+    background-size:220% 100%;
+    animation:bookingShine 5s linear infinite;
+}
+
+.booking-card label{
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+
+.booking-card label:focus-within{
+    transform:translateX(3px);
+    border-color:#ffae00;
+    box-shadow:0 0 0 3px rgba(255,174,0,.12);
+}
+
+@keyframes bookingFloat{
+    0%,100%{transform:translateY(0);box-shadow:0 4px 16px #0000000d}
+    50%{transform:translateY(-4px);box-shadow:0 10px 25px rgba(6,36,45,.12)}
+}
+
+@keyframes bookingShine{
+    from{background-position:200% 0}
+    to{background-position:-20% 0}
+}
+
+/* How It Works: numbered circles bounce at different times */
+.steps div{
+    animation:stepReveal .8s ease both;
+    transition:transform .35s ease;
+}
+
+.steps div:nth-child(1){animation-delay:.1s}
+.steps div:nth-child(2){animation-delay:.22s}
+.steps div:nth-child(3){animation-delay:.34s}
+.steps div:nth-child(4){animation-delay:.46s}
+
+.steps div:hover{
+    transform:translateY(-7px);
+}
+
+.steps b{
+    animation:stepBounce 3s ease-in-out infinite;
+}
+
+.steps div:nth-child(2) b{animation-delay:.4s}
+.steps div:nth-child(3) b{animation-delay:.8s}
+.steps div:nth-child(4) b{animation-delay:1.2s}
+
+@keyframes stepReveal{
+    from{opacity:0;transform:translateY(22px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes stepBounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+}
+
+/* Footer: links and social icons get a different motion */
+footer>div{
+    animation:footerRise .8s ease both;
+}
+
+footer>div:nth-child(1){animation-delay:.05s}
+footer>div:nth-child(2){animation-delay:.15s}
+footer>div:nth-child(3){animation-delay:.25s}
+footer>div:nth-child(4){animation-delay:.35s}
+
+footer>div>a:not(.footer-admin-btn){
+    transition:transform .25s ease,color .25s ease;
+}
+
+footer>div>a:not(.footer-admin-btn):hover{
+    transform:translateX(5px);
+    color:#ffae00;
+}
+
+.socials a:nth-child(1){animation:socialPop 3s ease-in-out infinite}
+.socials a:nth-child(2){animation:socialPop 3s .5s ease-in-out infinite}
+.socials a:nth-child(3){animation:socialPop 3s 1s ease-in-out infinite}
+
+@keyframes footerRise{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes socialPop{
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-3px) scale(1.05)}
+}
+
+/* Keep animations comfortable on small screens */
+@media(max-width:700px){
+    .booking-card{
+        animation:bookingFloatMobile 4.5s ease-in-out infinite;
+    }
+
+    .job-card:hover img{
+        transform:none;
+    }
+}
+
+@keyframes bookingFloatMobile{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-2px)}
+}
+
+/* Accessibility: honor the user's reduced-motion preference */
+@media(prefers-reduced-motion:reduce){
+    .header,
+    .logo-icon,
+    .logo b,
+    .hero-content>p,
+    .highlights div,
+    .benefit-card,
+    .benefit-icon,
+    .jobs-section .section-title h2::after,
+    .about-section>h2::after,
+    #benefits>h2::after,
+    .job-card,
+    .job-card .job-pay strong,
+    .booking-card,
+    .booking-title,
+    .steps div,
+    .steps b,
+    footer>div,
+    .socials a{
+        animation:none !important;
+    }
+}
+
+
+/* =========================================================
+   CATERMATE VISUAL REFRESH
+   Inspired by the supplied reference: dark header/footer,
+   warm dotted section, rounded white cards and gold accents.
+   Existing JS functionality is intentionally preserved.
+   ========================================================= */
+
+:root{
+    --cm-ink:#111312;
+    --cm-dark:#171a18;
+    --cm-dark-2:#0f1110;
+    --cm-gold:#d99a58;
+    --cm-gold-bright:#f0b46e;
+    --cm-cream:#f4f0e7;
+    --cm-cream-2:#ebe5d8;
+    --cm-card:#fff;
+    --cm-text:#17201d;
+    --cm-muted:#7b817d;
+}
+
+/* Global */
+body{
+    background:var(--cm-cream);
+    color:var(--cm-text);
+}
+
+/* Header */
+.header{
+    height:88px;
+    background:#151816;
+    padding:0 5.5%;
+    gap:34px;
+    border-bottom:1px solid rgba(255,255,255,.07);
+    box-shadow:0 5px 22px rgba(0,0,0,.16);
+}
+
+.logo{
+    gap:12px;
+    font-size:25px;
+    letter-spacing:-.4px;
+}
+
+.logo-icon{
+    width:50px;
+    height:50px;
+    border:1px solid var(--cm-gold);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:15px;
+    font-weight:800;
+    color:var(--cm-gold-bright);
+    letter-spacing:-.5px;
+    box-shadow:inset 0 0 0 5px rgba(217,154,88,.06);
+}
+
+.logo b{
+    color:#fff;
+}
+
+.logo small{
+    color:#aeb3af;
+    font-size:8px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.nav{
+    gap:36px;
+}
+
+.nav a{
+    color:#d9dbd8;
+    font-size:14px;
+    font-weight:600;
+    padding:34px 0 31px;
+    transition:color .25s ease;
+}
+
+.nav a:hover,
+.nav a.active{
+    color:#fff;
+    border-bottom:2px solid var(--cm-gold-bright);
+}
+
+.top-book,
+.main-btn,
+.submit-btn{
+    background:#f4efe5;
+    color:#181a18;
+    border-radius:10px;
+    box-shadow:0 7px 20px rgba(0,0,0,.18);
+    transition:transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.top-book{
+    padding:14px 24px;
+    font-size:13px;
+}
+
+.top-book:hover,
+.main-btn:hover,
+.submit-btn:hover{
+    background:var(--cm-gold-bright);
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,0,0,.22);
+}
+
+/* Hero: calmer, editorial version */
+.hero{
+    min-height:390px;
+    background:
+        radial-gradient(circle at 80% 35%, rgba(217,154,88,.16), transparent 27%),
+        linear-gradient(90deg, rgba(12,14,13,.96), rgba(12,14,13,.76)),
+        url("catering-team.jpg") center center / cover no-repeat;
+}
+
+.hero-content{
+    width:60%;
+    min-height:390px;
+    padding:72px 0 45px 5.5%;
+}
+
+.hero-content h1{
+    font-size:47px;
+    line-height:1.12;
+    letter-spacing:-1px;
+}
+
+.hero-content h1 span{
+    color:var(--cm-gold-bright);
+}
+
+.hero-content>p{
+    color:#d7dad7;
+    font-size:15px;
+    max-width:590px;
+}
+
+.highlights{
+    margin-bottom:28px;
+}
+
+.highlights div{
+    padding:0 22px;
+    border-right:1px solid rgba(255,255,255,.18);
+}
+
+.highlights strong{
+    color:var(--cm-gold-bright);
+}
+
+.highlights span{
+    color:#d5d8d5;
+}
+
+.main-btn{
+    background:#f4efe5;
+    color:#171917;
+    padding:13px 26px;
+    border-radius:10px;
+}
+
+/* Cream dotted section */
+.about-section{
+    position:relative;
+    padding:74px 5.5%;
+    background-color:var(--cm-cream);
+    background-image:
+        radial-gradient(rgba(38,42,39,.12) .85px, transparent .85px);
+    background-size:8px 8px;
+    text-align:left;
+    border-top:1px solid #e3ded2;
+    border-bottom:1px solid #e0dbd0;
+}
+
+.about-section::before{
+    content:"SIMPLE. FAST. RELIABLE.";
+    display:block;
+    color:var(--cm-gold);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:3px;
+    margin:0 0 13px;
+}
+
+.about-section h2{
+    font-size:42px;
+    line-height:1.08;
+    color:#15211f;
+    margin:0 0 13px;
+    letter-spacing:-1px;
+}
+
+.about-section h2::after{
+    display:none;
+}
+
+.about-section > h2{
+    max-width:330px;
+}
+
+.about-section > h2::before{
+    content:"From finding a job to showing up at the venue, we keep the process clear.";
+    display:block;
+    font-size:13px;
+    line-height:1.7;
+    font-weight:400;
+    letter-spacing:0;
+    color:#7b817c;
+    margin-top:58px;
+    margin-bottom:-73px;
+}
+
+.steps{
+    margin-top:-108px;
+    margin-left:350px;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    gap:3px;
+}
+
+.steps > div{
+    min-height:220px;
+    padding:25px 22px 18px;
+    background:rgba(255,255,255,.90);
+    border:1px solid #e0e3df;
+    border-radius:18px;
+    box-shadow:0 8px 22px rgba(38,42,39,.06);
+    text-align:center;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.steps > div:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 32px rgba(38,42,39,.11);
+    border-color:rgba(217,154,88,.55);
+}
+
+.steps b{
+    width:60px;
+    height:60px;
+    margin:0 auto 72px;
+    background:#092026;
+    color:#fff;
+    font-size:13px;
+    box-shadow:0 6px 14px rgba(9,32,38,.15);
+}
+
+.steps h3{
+    font-size:15px;
+    color:#151a18;
+    margin-bottom:7px;
+}
+
+.steps p{
+    font-size:10px;
+    line-height:1.65;
+    color:#818783;
+}
+
+/* Benefits / jobs area */
+.content-area{
+    padding:62px 5.5% 70px;
+    gap:32px;
+    background:#f8f5ee;
+    border-top:0;
+}
+
+#benefits > h2,
+.jobs-section .section-title h2{
+    color:#1b211e;
+    font-size:25px;
+    letter-spacing:-.4px;
+}
+
+#benefits > h2::after,
+.jobs-section .section-title h2::after{
+    background:var(--cm-gold);
+}
+
+.benefit-card{
+    border:1px solid #e3e1db;
+    border-radius:14px;
+    padding:18px 15px;
+    background:#fff;
+    box-shadow:0 7px 18px rgba(35,39,37,.06);
+}
+
+.benefit-icon{
+    background:#f8eadb;
+    color:#bd7c3d;
+}
+
+.job-card{
+    border:1px solid #dedfdc;
+    border-radius:14px;
+    background:#fff;
+    padding:11px 13px;
+    box-shadow:0 6px 18px rgba(35,39,37,.05);
+}
+
+.job-card:hover,
+.job-card.job-highlight{
+    background:#fff0b9 !important;
+    border-color:var(--cm-gold) !important;
+    box-shadow:0 0 0 2px rgba(217,154,88,.18), 0 10px 24px rgba(217,154,88,.13);
+}
+
+.job-pay button{
+    background:#15282d;
+    border-radius:9px;
+}
+
+.job-pay button:hover{
+    background:var(--cm-gold-bright);
+    color:#18201d;
+}
+
+.location-btn{
+    background:#f8eadb;
+    color:#ad6d35;
+    border-radius:8px;
+}
+
+/* Booking card */
+.booking-card{
+    border:1px solid #dddeda;
+    border-radius:16px;
+    background:#fff;
+    box-shadow:0 12px 30px rgba(25,29,27,.09);
+}
+
+.booking-title{
+    background:#151816;
+    padding:17px 22px;
+}
+
+.booking-card form{
+    padding:18px 20px 20px;
+}
+
+.booking-card label{
+    border:1px solid #e0e2df;
+    border-radius:9px;
+    background:#fbfaf7;
+}
+
+.booking-card input,
+.booking-card select{
+    background:transparent;
+}
+
+.submit-btn{
+    width:100%;
+    background:#151816;
+    color:#fff;
+    border-radius:9px;
+    padding:12px;
+}
+
+.submit-btn:hover{
+    background:var(--cm-gold-bright);
+    color:#151816;
+}
+
+/* Locked-booking treatment: lighter and less blurry */
+.booking-card.form-locked form{
+    filter:blur(1.3px);
+}
+
+.booking-card.form-locked::after{
+    background:rgba(240,238,231,.38);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+}
+
+.booking-card.form-locked::before{
+    background:rgba(255,255,255,.72);
+    border:1px solid rgba(217,154,88,.35);
+    color:#15282d;
+    border-radius:11px;
+    box-shadow:0 10px 28px rgba(0,0,0,.12);
+}
+
+/* Statistics strip */
+.stats-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    padding:34px 5.5%;
+    background:#151816;
+    color:#fff;
+}
+
+.stat-item{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:17px;
+    min-height:76px;
+    border-right:1px solid rgba(255,255,255,.13);
+}
+
+.stat-item:last-child{
+    border-right:0;
+}
+
+.stat-item i{
+    color:var(--cm-gold-bright);
+    font-size:28px;
+}
+
+.stat-item strong{
+    display:block;
+    font-size:27px;
+    line-height:1;
+    letter-spacing:-.5px;
+}
+
+.stat-item span{
+    display:block;
+    margin-top:5px;
+    color:#9da39f;
+    font-size:9px;
+    letter-spacing:1.5px;
+}
+
+/* Footer */
+footer{
+    background:#0f1110;
+    color:#fff;
+    padding:64px 5.5% 54px;
+    gap:42px;
+}
+
+footer>div>h3{
+    color:#fff;
+    font-size:13px;
+}
+
+footer p,
+footer>div>a{
+    color:#8f9691;
+}
+
+footer>div>a:hover{
+    color:var(--cm-gold-bright);
+}
+
+.socials a{
+    border:1px solid #3f4541;
+    color:#d7dad7;
+    background:transparent;
+}
+
+.socials a:hover{
+    background:var(--cm-gold-bright);
+    border-color:var(--cm-gold-bright);
+    color:#151816;
+}
+
+.footer-admin-btn{
+    background:#13272d;
+    border:1px solid #25434c;
+}
+
+.copyright{
+    border-top:1px solid #272b28;
+    color:#646b66;
+}
+
+/* Disable the old oversized decorative motion in this cleaner theme */
+.logo-icon,
+.logo b,
+.main-btn,
+.hero-check-bills{
+    animation:none !important;
+}
+
+@media(max-width:1000px){
+    .steps{
+        margin-left:0;
+        margin-top:28px;
+    }
+
+    .about-section > h2{
+        max-width:none;
+    }
+
+    .about-section > h2::before{
+        margin-top:12px;
+        margin-bottom:0;
+    }
+}
+
+@media(max-width:700px){
+    .header{
+        height:70px;
+        padding:0 5%;
+    }
+
+    .nav{
+        top:70px;
+        background:#151816;
+    }
+
+    .nav a{
+        padding:13px 10px;
+    }
+
+    .logo{
+        font-size:20px;
+    }
+
+    .logo-icon{
+        width:42px;
+        height:42px;
+    }
+
+    .hero{
+        min-height:455px;
+    }
+
+    .hero-content{
+        width:100%;
+        min-height:455px;
+        padding:58px 7% 38px;
+    }
+
+    .hero-content h1{
+        font-size:34px;
+    }
+
+    .about-section{
+        padding:55px 5%;
+    }
+
+    .about-section h2{
+        font-size:33px;
+    }
+
+    .steps{
+        grid-template-columns:1fr 1fr;
+        gap:8px;
+    }
+
+    .steps > div{
+        min-height:205px;
+        padding:20px 12px;
+    }
+
+    .steps b{
+        margin-bottom:48px;
+    }
+
+    .stats-strip{
+        grid-template-columns:1fr 1fr;
+        padding:20px 5%;
+    }
+
+    .stat-item{
+        justify-content:flex-start;
+        padding:12px 8px;
+        border-right:0;
+        border-bottom:1px solid rgba(255,255,255,.12);
+    }
+
+    .stat-item:nth-child(3),
+    .stat-item:nth-child(4){
+        border-bottom:0;
+    }
+}
+
+@media(max-width:480px){
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .steps > div{
+        min-height:180px;
+    }
+
+    .steps b{
+        margin-bottom:34px;
+    }
+
+    .stats-strip{
+        grid-template-columns:1fr;
+    }
+
+    .stat-item{
+        border-bottom:1px solid rgba(255,255,255,.12) !important;
+    }
+
+    .stat-item:last-child{
+        border-bottom:0 !important;
+    }
+}
+
+
+/* =========================================================
+   FINAL HERO IMAGE POSITION + COLOR FIX
+   ========================================================= */
+
+/* Desktop / tablet */
+.hero{
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.56) 0%,
+            rgba(0,0,0,.40) 32%,
+            rgba(0,0,0,.12) 62%,
+            rgba(0,0,0,.025) 100%
+        ),
+        url("catering-team.jpg") center center / cover no-repeat;
+}
+
+/* Keep the hero content clear without making the photograph too dark */
+.hero-content h1,
+.hero-content>p{
+    text-shadow:0 2px 9px rgba(0,0,0,.32);
+}
+
+/* Phone */
+@media(max-width:700px){
+    .hero{
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0,0,0,.57) 0%,
+                rgba(0,0,0,.38) 42%,
+                rgba(0,0,0,.13) 76%,
+                rgba(0,0,0,.04) 100%
+            ),
+            url("catering-team.jpg") 82% 42% / cover no-repeat;
+    }
+}
+
+@media(max-width:480px){
+    .hero{
+        /* Higher X = photo crop shifts left, bringing all staff further into view */
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0,0,0,.59) 0%,
+                rgba(0,0,0,.39) 44%,
+                rgba(0,0,0,.12) 78%,
+                rgba(0,0,0,.035) 100%
+            ),
+            url("catering-team.jpg") 84% 43% / cover no-repeat;
+    }
+
+    .hero-content{
+        position:relative;
+        z-index:3;
+    }
+}
+
+
+/* FINAL LAPTOP HERO POSITION FIX */
+@media (min-width: 701px){
+    .hero{
+        /* Keep the photo centered horizontally, but show more of its top so no heads are cut by the navbar. */
+        background-position:center 45%;
+        background-size:cover;
+        overflow:hidden;
+    }
+}
+
+/* =========================================================
+   FINAL FIX — HOW IT WORKS TEXT / CARD ALIGNMENT
+   ========================================================= */
+
+@media (min-width:1001px){
+    .about-section{
+        position:relative;
+        display:grid;
+        grid-template-columns:390px minmax(0,1fr);
+        column-gap:48px;
+        align-items:start;
+        padding:74px 5.2%;
+        text-align:left;
+    }
+
+    /* Small label stays above the heading */
+    .about-section::before{
+        grid-column:1;
+        grid-row:1;
+        align-self:start;
+        margin:0 0 0;
+        line-height:1.2;
+    }
+
+    /* Heading stays clearly below the small label */
+    .about-section > h2{
+        grid-column:1;
+        grid-row:1;
+        align-self:start;
+        width:100%;
+        max-width:350px;
+        margin:48px 0 0;
+        font-size:42px;
+        line-height:1.08;
+        letter-spacing:-1px;
+    }
+
+    /* Subtitle is placed naturally below the heading — no negative margins */
+    .about-section > h2::before{
+        display:block;
+        margin:13px 0 0;
+        max-width:330px;
+        font-size:13px;
+        line-height:1.7;
+        font-weight:400;
+        letter-spacing:0;
+        color:#7b817c;
+    }
+
+    /* Four cards occupy the right side and start at the top */
+    .about-section > .steps{
+        grid-column:2;
+        grid-row:1;
+        width:100%;
+        margin:0;
+        display:grid;
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:6px;
+        align-self:start;
+    }
+
+    .about-section > .steps > div{
+        min-height:298px;
+        padding:25px 18px 20px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .about-section > .steps b{
+        flex:0 0 auto;
+        margin:0 auto 92px;
+    }
+
+    .about-section > .steps h3{
+        margin-bottom:8px;
+    }
+
+    .about-section > .steps p{
+        max-width:180px;
+        margin:0 auto;
+    }
+}
+
+@media (max-width:1000px){
+    .about-section{
+        display:block;
+        text-align:center;
+    }
+
+    .about-section::before{
+        display:block;
+        margin:0 0 13px;
+    }
+
+    .about-section > h2{
+        max-width:none;
+        margin:0 0 30px;
+    }
+
+    .about-section > h2::before{
+        display:block;
+        margin:12px auto 0;
+        max-width:520px;
+        font-size:13px;
+        line-height:1.7;
+        font-weight:400;
+        color:#7b817c;
+    }
+
+    .about-section > .steps{
+        margin:28px 0 0;
+    }
+}
+
+
+/* ================= CHECK BILLS — MOBILE SAFE ================= */
+.check-bills-wrap{
+    position:relative !important;
+    width:100%;
+    min-height:72px;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:14px !important;
+    padding:12px 16px !important;
+    margin:0;
+    background:#fff !important;
+    box-sizing:border-box;
+    z-index:20;
+}
+
+.bill-info-text{
+    flex:1 1 auto;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#333a38;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.35;
+}
+
+.bill-info-text i{
+    flex:0 0 auto;
+    font-size:19px;
+    color:#c99a45;
+}
+
+.hero-check-bills{
+    position:static !important;
+    inset:auto !important;
+    float:none !important;
+    flex:0 0 126px !important;
+    width:126px !important;
+    min-width:126px !important;
+    height:42px !important;
+    padding:0 12px !important;
+    margin:0 !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:8px !important;
+    box-sizing:border-box;
+    background:#c99a45 !important;
+    color:#fff !important;
+    border:1.5px solid #c99a45 !important;
+    border-radius:22px !important;
+    text-decoration:none;
+    font-size:12px !important;
+    font-weight:700 !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+    box-shadow:0 3px 10px rgba(40,34,25,.10) !important;
+    transition:transform .2s ease, box-shadow .2s ease !important;
+}
+
+.hero-check-bills::after{
+    content:none !important;
+    display:none !important;
+}
+
+.hero-check-bills .bill-btn-text,
+.hero-check-bills .bill-btn-arrow{
+    display:inline-block !important;
+    color:#fff !important;
+    line-height:1 !important;
+}
+
+.bill-btn-arrow{
+    font-size:16px !important;
+    font-weight:500 !important;
+}
+
+.hero-check-bills:hover,
+.hero-check-bills:focus,
+.hero-check-bills:active{
+    background:#c99a45 !important;
+    color:#fff !important;
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(40,34,25,.14) !important;
+}
+
+.hero-check-bills:hover .bill-btn-text,
+.hero-check-bills:hover .bill-btn-arrow,
+.hero-check-bills:focus .bill-btn-text,
+.hero-check-bills:focus .bill-btn-arrow,
+.hero-check-bills:active .bill-btn-text,
+.hero-check-bills:active .bill-btn-arrow{
+    color:#fff !important;
+}
+
+@media(max-width:768px){
+    .check-bills-wrap{
+        min-height:72px;
+        gap:10px !important;
+        padding:11px 12px !important;
+    }
+
+    .bill-info-text{
+        font-size:12.5px;
+        line-height:1.3;
+    }
+
+    .bill-info-text i{
+        font-size:18px;
+    }
+
+    .hero-check-bills{
+        flex-basis:118px !important;
+        width:118px !important;
+        min-width:118px !important;
+        height:42px !important;
+        padding:0 10px !important;
+        gap:7px !important;
+        font-size:12px !important;
+    }
+}
+
+@media(max-width:480px){
+    .check-bills-wrap{
+        min-height:76px;
+        gap:9px !important;
+        padding:10px 10px !important;
+    }
+
+    .bill-info-text{
+        font-size:12px;
+        line-height:1.35;
+    }
+
+    .bill-info-text i{
+        font-size:17px;
+    }
+
+    .hero-check-bills{
+        flex-basis:112px !important;
+        width:112px !important;
+        min-width:112px !important;
+        height:42px !important;
+        gap:6px !important;
+        font-size:11.5px !important;
+    }
+
+    .bill-btn-arrow{
+        font-size:15px !important;
+    }
+}
+
+@media(max-width:360px){
+    .check-bills-wrap{
+        gap:7px !important;
+        padding-left:8px !important;
+        padding-right:8px !important;
+    }
+
+    .bill-info-text{
+        font-size:10.5px;
+        line-height:1.3;
+    }
+
+    .bill-info-text i{
+        font-size:16px;
+    }
+
+    .hero-check-bills{
+        flex-basis:106px !important;
+        width:106px !important;
+        min-width:106px !important;
+        height:40px !important;
+        padding:0 8px !important;
+        font-size:10.5px !important;
+    }
+}
+
+
+
+
+/* =========================================================
+   CATERMATE — UNIVERSAL RESPONSIVE PATCH
+   Optimized for desktop, laptop, tablet, mobile and
+   very small screens. Added without changing JS behavior.
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img, video, iframe, svg {
+    max-width: 100%;
+}
+
+button, input, select, textarea {
+    max-width: 100%;
+}
+
+/* Large desktop */
+@media (min-width: 1400px) {
+    .header { padding-left: 6%; padding-right: 6%; }
+    .hero-content { padding-left: 6%; }
+    .content-area { padding-left: 6%; padding-right: 6%; }
+    footer { padding-left: 6%; padding-right: 6%; }
+}
+
+/* Laptop / medium desktop */
+@media (max-width: 1199px) {
+    .header { gap: 20px; }
+    .nav { gap: 20px; }
+    .content-area { grid-template-columns: minmax(0,1fr) 340px; gap: 18px; }
+    .benefits { gap: 10px; }
+    .job-card { gap: 10px; }
+    .job-card img { width: 115px; }
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .header { padding: 0 3%; }
+    .logo { flex-shrink: 0; }
+    .nav { gap: 14px; }
+    .nav a { font-size: 12px; }
+    .top-book { padding: 10px 18px; font-size: 12px; }
+
+    .hero-content {
+        width: 72%;
+        padding-left: 5%;
+        padding-right: 4%;
+    }
+
+    .content-area {
+        grid-template-columns: 1fr;
+        padding: 24px 4%;
+    }
+
+    .booking-card {
+        position: relative;
+        top: auto;
+        width: 100%;
+        max-width: 650px;
+        margin: 4px auto 0;
+    }
+
+    .benefits { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .job-card { min-width: 0; }
+    .job-info { min-width: 0; }
+    .job-info h3, .job-info p { overflow-wrap: anywhere; }
+    .job-meta { flex-wrap: wrap; row-gap: 5px; }
+    footer { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .stats-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .stat-item:nth-child(2) { border-right: 0; }
+}
+
+/* Phones */
+@media (max-width: 700px) {
+    .header {
+        height: 62px;
+        padding: 0 4%;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 18px;
+        gap: 7px;
+    }
+
+    .logo-icon { font-size: 23px; }
+    .logo small { font-size: 7px; margin-top: 3px; }
+
+    .nav {
+        top: 62px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 8px 4%;
+        box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    }
+
+    .nav a {
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 560px;
+        background-position: 62% center;
+    }
+
+    .hero-content {
+        width: 100%;
+        min-height: 560px;
+        padding: 48px 7% 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 8vw, 36px);
+        line-height: 1.15;
+    }
+
+    .hero-content > p {
+        font-size: 12.5px;
+        max-width: 520px;
+    }
+
+    .highlights {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .highlights div {
+        min-width: 0;
+        padding: 0 6px;
+    }
+
+    .highlights span {
+        font-size: clamp(7px, 2.2vw, 9px);
+    }
+
+    .main-btn {
+        align-self: flex-start;
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .check-bills-wrap {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .content-area {
+        padding: 22px 4%;
+        gap: 22px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit-card {
+        min-width: 0;
+    }
+
+    .job-card {
+        display: grid;
+        grid-template-columns: 86px minmax(0,1fr);
+        align-items: start;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .job-card img {
+        width: 86px;
+        height: 72px;
+        grid-row: 1 / span 2;
+    }
+
+    .job-info { min-width: 0; }
+    .job-info h3 { font-size: 12px; }
+    .job-meta { gap: 5px 10px; font-size: 8px; }
+    .job-info > p { font-size: 8px; }
+
+    .job-pay {
+        grid-column: 2;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        text-align: left;
+        font-size: 10px;
+    }
+
+    .job-pay strong { font-size: 13px; }
+
+    .job-pay button,
+    .job-pay .seat-full-btn {
+        margin: 0;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    .job-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .booking-card form { padding: 12px 14px; }
+    .booking-title { padding: 14px 16px; }
+
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stats-strip {
+        grid-template-columns: 1fr 1fr;
+        padding: 22px 4%;
+    }
+
+    .stat-item {
+        min-width: 0;
+        padding: 10px;
+        gap: 9px;
+    }
+
+    .stat-item i { font-size: 22px; }
+    .stat-item strong { font-size: 21px; }
+    .stat-item span { font-size: 7px; }
+
+    footer {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 35px 7% 45px;
+    }
+
+    footer .copyright {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .hero {
+        min-height: 530px;
+    }
+
+    .hero-content {
+        min-height: 530px;
+        padding: 38px 6% 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .hero-content > p {
+        font-size: 11.5px;
+    }
+
+    .highlights strong { font-size: 18px; }
+
+    .job-card {
+        grid-template-columns: 72px minmax(0,1fr);
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .job-card img {
+        width: 72px;
+        height: 62px;
+    }
+
+    .job-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .job-pay {
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .job-pay button,
+    .job-pay .seat-full-btn {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+
+    .location-btn {
+        font-size: 8px !important;
+        max-width: 100%;
+    }
+
+    .stats-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-item {
+        border-right: 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+
+    .stat-item:last-child { border-bottom: 0; }
+}
+
+/* Extremely small phones */
+@media (max-width: 360px) {
+    .logo {
+        font-size: 16px;
+    }
+
+    .logo-icon { font-size: 20px; }
+
+    .hero-content h1 { font-size: 26px; }
+    .hero-content > p { font-size: 10.5px; }
+
+    .highlights div { padding: 0 3px; }
+    .highlights span { font-size: 7px; }
+
+    .job-card {
+        grid-template-columns: 64px minmax(0,1fr);
+    }
+
+    .job-card img {
+        width: 64px;
+        height: 56px;
+    }
+
+    .job-pay button,
+    .job-pay .seat-full-btn {
+        font-size: 8px;
+        padding: 6px 7px;
+    }
+}
+
+/* Touch devices: avoid hover-only movement */
+@media (hover: none) {
+    .job-card:hover,
+    .main-btn:hover,
+    .hero-check-bills:hover,
+    .socials a:hover {
+        transform: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* ==========================================================
+   FINAL MOBILE JOB CARD — IMAGE TOP, DETAILS BELOW
+   ========================================================== */
+@media (max-width: 700px) {
+    #jobList .job-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        width: 100% !important;
+    }
+
+    #jobList .job-card > img,
+    #jobList .job-card .job-card-image {
+        display: block !important;
+        width: 100% !important;
+        height: 180px !important;
+        min-height: 180px !important;
+        max-height: 180px !important;
+        object-fit: cover !important;
+        border-radius: 0 !important;
+        flex: 0 0 180px !important;
+    }
+
+    #jobList .job-card .job-info {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 13px 14px 5px !important;
+        box-sizing: border-box !important;
+    }
+
+    #jobList .job-card .job-info h3 {
+        font-size: 15px !important;
+        line-height: 1.3 !important;
+        margin: 0 0 8px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #jobList .job-card .job-meta {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+    }
+
+    #jobList .job-card .job-info > p {
+        font-size: 10px !important;
+        line-height: 1.45 !important;
+        margin: 8px 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #jobList .job-card .location-btn {
+        display: inline-flex !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        font-size: 10px !important;
+        padding: 7px 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    #jobList .job-card .job-pay {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 7px 14px 14px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        text-align: left !important;
+    }
+
+    #jobList .job-card .job-pay strong {
+        font-size: 18px !important;
+    }
+
+    #jobList .job-card .job-actions {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        margin-left: auto !important;
+    }
+
+    #jobList .job-card .job-pay button,
+    #jobList .job-card .job-pay .seat-full-btn {
+        margin: 0 !important;
+        padding: 9px 13px !important;
+        font-size: 10px !important;
+        white-space: nowrap !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #jobList .job-card > img,
+    #jobList .job-card .job-card-image {
+        height: 165px !important;
+        min-height: 165px !important;
+        max-height: 165px !important;
+        flex-basis: 165px !important;
+    }
+
+    #jobList .job-card .job-info {
+        padding: 12px 12px 4px !important;
+    }
+
+    #jobList .job-card .job-info h3 {
+        font-size: 14px !important;
+    }
+
+    #jobList .job-card .job-meta,
+    #jobList .job-card .job-info > p {
+        font-size: 9px !important;
+    }
+
+    #jobList .job-card .job-pay {
+        padding: 6px 12px 12px !important;
+    }
+
+    #jobList .job-card .job-pay strong {
+        font-size: 17px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    #jobList .job-card > img,
+    #jobList .job-card .job-card-image {
+        height: 145px !important;
+        min-height: 145px !important;
+        max-height: 145px !important;
+        flex-basis: 145px !important;
+    }
+
+    #jobList .job-card .job-info h3 {
+        font-size: 13px !important;
+    }
+
+    #jobList .job-card .job-meta,
+    #jobList .job-card .job-info > p {
+        font-size: 8.5px !important;
+    }
+}
+
+/* ==========================================================
+   FINAL RESPONSIVE OPTIMIZATION — CONTENT/FUNCTIONALITY UNCHANGED
+   ========================================================== */
+html{width:100%;max-width:100%;overflow-x:hidden;}
+body{width:100%;max-width:100%;min-width:0;overflow-x:hidden;}
+*,*::before,*::after{max-width:100%;}
+img,svg,video,iframe{max-width:100%;}
+input,select,textarea,button{max-width:100%;min-width:0;}
+
+/* Prevent long text/URLs from breaking layouts */
+h1,h2,h3,h4,h5,h6,p,a,span,small,li,button,label{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+
+/* Flexible page containers */
+.container,.content-area,.hero-content,.stats-strip,footer,
+.section,.section-inner,.jobs-section,.booking-section{
+  min-width:0;
+}
+
+/* Header */
+@media (max-width: 1100px){
+  .header{padding-left:3.5%;padding-right:3.5%;gap:20px;}
+  .nav{gap:20px;}
+  .nav a{font-size:13px;}
+  .top-book{padding:11px 20px;}
+}
+
+/* Tablet */
+@media (max-width: 900px){
+  .header{height:64px;}
+  .nav{gap:14px;}
+  .content-area{grid-template-columns:minmax(0,1fr)!important;}
+  .booking-card{position:relative!important;top:auto!important;width:100%;}
+  .hero-content{max-width:100%;}
+  .job-list,.jobs-list,#jobList{min-width:0;width:100%;}
+}
+
+/* Mobile navigation + sections */
+@media (max-width: 700px){
+  .header{padding:0 14px;}
+  .nav{max-width:100vw;overflow:hidden;}
+  .content-area{padding-left:4%;padding-right:4%;}
+  .section-title,.section-heading{min-width:0;}
+  .section-title h2,.section-heading h2{font-size:clamp(24px,7vw,34px);line-height:1.15;}
+  .booking-card,.booking-card form{width:100%;min-width:0;}
+  .booking-card input,.booking-card select,.booking-card textarea{width:100%;}
+  .form-row,.input-row,.form-grid{grid-template-columns:1fr!important;}
+  .benefits,.steps{width:100%;min-width:0;}
+  .benefit-card,.step-card{min-width:0;width:100%;}
+  .check-bills-wrap,.hero-check-bills{max-width:100%;}
+}
+
+/* Small phones */
+@media (max-width: 480px){
+  .header{padding:0 11px;}
+  .content-area{padding-left:3.5%;padding-right:3.5%;}
+  .hero-content{padding-left:6%;padding-right:6%;}
+  .main-btn,.submit-btn,.top-book{max-width:100%;}
+  .booking-card{border-radius:14px;}
+  .booking-title{font-size:14px;}
+  .booking-card form{padding-left:11px;padding-right:11px;}
+  .stats-strip{padding-left:3%;padding-right:3%;}
+  footer{padding-left:6%;padding-right:6%;}
+}
+
+/* Very small screens */
+@media (max-width: 360px){
+  .content-area{padding-left:10px;padding-right:10px;}
+  .hero-content{padding-left:18px;padding-right:18px;}
+  .highlights{gap:3px;}
+  .highlights div{padding-left:2px;padding-right:2px;}
+  #jobList .job-card .job-pay{gap:6px;}
+  #jobList .job-card .job-pay button,
+  #jobList .job-card .job-pay .seat-full-btn{padding:8px 10px!important;font-size:9px!important;}
+}
+
+/* Print-safe / accidental overflow protection */
+@media print{
+  html,body{overflow:visible!important;}
+}
+
+/* ==========================================================
+   FINAL USER-REQUESTED FIXES ONLY
+   1. Keep CM logo gold (not white).
+   2. Keep the complete catering-team image visible on every
+      device by using contain on narrower viewports.
+   ========================================================== */
+.logo-icon{
+    color:#f0b46e !important;
+    -webkit-text-fill-color:#f0b46e !important;
+}
+
+/* Desktop / large screens: keep the original full-bleed look. */
+@media (min-width:901px){
+    .hero{
+        background-size:cover;
+        background-position:center center;
+        background-repeat:no-repeat;
+    }
+}
+
+/* Tablet + mobile: show the complete background image without
+   horizontal cropping. The dark background fills any remaining
+   space while the image keeps its original aspect ratio. */
+@media (max-width:900px){
+    .hero{
+        background-size:contain;
+        background-position:center center;
+        background-repeat:no-repeat;
+        background-color:#0c0e0d;
+    }
+}
+
+@media (max-width:700px){
+    .hero{
+        background-size:contain;
+        background-position:center center;
+        background-repeat:no-repeat;
+        background-color:#0c0e0d;
+    }
+}
+
+@media (max-width:480px){
+    .hero{
+        background-size:contain;
+        background-position:center center;
+        background-repeat:no-repeat;
+        background-color:#0c0e0d;
+    }
+}
+
+/* ==========================================================
+   FINAL MOBILE HERO FIX — ONLY REQUESTED CHANGES
+   ========================================================== */
+
+/* CM logo: restore the original gold appearance on phones. */
+@media (max-width: 700px){
+    .logo-icon{
+        color:#d99a58 !important;
+        -webkit-text-fill-color:#d99a58 !important;
+        border-color:#d99a58 !important;
+        width:42px !important;
+        height:42px !important;
+        font-size:15px !important;
+    }
+}
+
+/* Mobile/tablet: fill the complete hero area with the source image
+   so all four people remain visible instead of leaving black bands. */
+@media (max-width: 900px){
+    .hero{
+        background-size:100% 100% !important;
+        background-position:center center !important;
+        background-repeat:no-repeat !important;
+        background-color:#0c0e0d !important;
+    }
+}
+
+@media (max-width: 700px){
+    .hero{
+        background-size:100% 100% !important;
+        background-position:center center !important;
+    }
+}
+
+@media (max-width: 480px){
+    .hero{
+        background-size:100% 100% !important;
+        background-position:center center !important;
+    }
+}
+
+/* USER REQUEST ONLY: mobile hero photo wider so all four people are visible */
+@media (max-width:700px){
+    .hero{
+        background-size:100% 100%;
+        background-position:center center;
+    }
+}
+
+@media (max-width:480px){
+    .hero{
+        background-size:100% 100%;
+        background-position:center center;
+    }
+}
+
+/* =========================================================
+   CATERMATE HERO AUTOMATIC IMAGE SLIDER
+   Images enter from LEFT -> RIGHT
+   ========================================================= */
+
+.hero{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    background:#151816 !important;
+}
+
+.hero-image{
+    display:block !important;
+    position:absolute;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.hero-slide{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center 45%;
+    background-repeat:no-repeat;
+}
+
+.hero-slide.current{
+    transform:translateX(0);
+    z-index:1;
+}
+
+.hero-slide.next{
+    transform:translateX(-100%);
+    z-index:2;
+}
+
+.hero-slide.slide-in{
+    animation:heroImageLeftToRight 1.2s cubic-bezier(.65,0,.35,1) forwards;
+}
+
+@keyframes heroImageLeftToRight{
+    from{transform:translateX(-100%);}
+    to{transform:translateX(0);}
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:3;
+    pointer-events:none;
+    background:linear-gradient(
+        90deg,
+        rgba(0,0,0,.58) 0%,
+        rgba(0,0,0,.40) 32%,
+        rgba(0,0,0,.14) 65%,
+        rgba(0,0,0,.03) 100%
+    );
+}
+
+.hero-content{
+    position:relative;
+    z-index:5;
+}
+
+@media(max-width:900px){
+    .hero-slide{
+        background-position:center center;
+        background-size:cover;
+    }
+}
+
+@media(max-width:480px){
+    .hero-slide{
+        background-position:center center;
+        background-size:cover;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .hero-slide.slide-in{
+        animation:none;
+        transform:translateX(0);
+    }
+}
+
+
+/* =========================================================
+   FINAL CLEAN RESPONSIVE HERO IMAGE FIX
+   Phone + Tablet + Laptop
+   - No stretching
+   - No distorted images
+   - Smooth full-screen slider
+   - Better image focal positions
+   ========================================================= */
+
+html,
+body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+}
+
+.hero{
+    width:100%;
+    min-height:clamp(520px, 62vw, 680px) !important;
+    background:#151816 !important;
+}
+
+.hero-image,
+.hero-slide{
+    width:100%;
+    height:100%;
+}
+
+.hero-slide{
+    background-size:cover !important;
+    background-repeat:no-repeat !important;
+    background-position:center center !important;
+    will-change:transform;
+}
+
+/* Individual image positions for a cleaner composition */
+.hero-slide-0{
+    background-position:center center !important;
+}
+
+.hero-slide-1{
+    background-position:center center !important;
+}
+
+.hero-slide-2{
+    background-position:center center !important;
+}
+
+.hero-slide-3{
+    background-position:center center !important;
+}
+
+.hero-slide-4{
+    background-position:center center !important;
+}
+
+/* Keep the text and image layered correctly */
+.hero::after{
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.62) 0%,
+            rgba(0,0,0,.45) 34%,
+            rgba(0,0,0,.16) 64%,
+            rgba(0,0,0,.04) 100%
+        ) !important;
+}
+
+.hero-content{
+    min-height:inherit !important;
+    width:min(58%, 760px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+/* ================= LAPTOP / SMALL DESKTOP ================= */
+@media (max-width:1200px){
+    .hero{
+        min-height:560px !important;
+    }
+
+    .hero-content{
+        width:64%;
+        padding-top:72px;
+        padding-bottom:55px;
+    }
+
+    .hero-slide{
+        background-size:cover !important;
+        background-position:center center !important;
+    }
+}
+
+/* ================= TABLET ================= */
+@media (max-width:900px){
+    .hero{
+        min-height:600px !important;
+    }
+
+    .hero-content{
+        width:72%;
+        min-height:600px !important;
+        padding:70px 6% 55px;
+    }
+
+    .hero-content h1{
+        font-size:clamp(34px, 5vw, 44px);
+    }
+
+    .hero-slide{
+        background-size:cover !important;
+        background-position:center center !important;
+    }
+
+    .hero::after{
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0,0,0,.66) 0%,
+                rgba(0,0,0,.46) 46%,
+                rgba(0,0,0,.18) 76%,
+                rgba(0,0,0,.06) 100%
+            ) !important;
+    }
+}
+
+/* ================= PHONE ================= */
+@media (max-width:700px){
+    .hero{
+        min-height:640px !important;
+    }
+
+    .hero-content{
+        width:100%;
+        min-height:640px !important;
+        padding:72px 7% 48px;
+        justify-content:flex-start;
+    }
+
+    .hero-content h1{
+        font-size:clamp(31px, 9vw, 40px);
+        line-height:1.12;
+        margin-top:20px;
+    }
+
+    .hero-content > p{
+        font-size:14px;
+        line-height:1.55;
+        max-width:310px;
+    }
+
+    .hero-content > p br{
+        display:none;
+    }
+
+    .highlights{
+        width:100%;
+        max-width:330px;
+        margin-bottom:24px;
+    }
+
+    .highlights div{
+        flex:1;
+        padding:0 8px;
+    }
+
+    .highlights strong{
+        font-size:20px;
+    }
+
+    .highlights span{
+        font-size:9px;
+    }
+
+    .hero-slide{
+        background-size:cover !important;
+        background-position:center center !important;
+    }
+
+    /* Catering team image: shift slightly right to keep the team visible */
+    .hero-slide-0{
+        background-position:72% center !important;
+    }
+
+    .hero::after{
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0,0,0,.68) 0%,
+                rgba(0,0,0,.49) 44%,
+                rgba(0,0,0,.22) 76%,
+                rgba(0,0,0,.08) 100%
+            ) !important;
+    }
+}
+
+/* ================= SMALL PHONE ================= */
+@media (max-width:480px){
+    .hero{
+        min-height:610px !important;
+    }
+
+    .hero-content{
+        min-height:610px !important;
+        padding:66px 6% 42px;
+    }
+
+    .hero-content h1{
+        font-size:31px;
+    }
+
+    .main-btn{
+        width:fit-content;
+        max-width:100%;
+    }
+
+    .hero-slide{
+        background-size:cover !important;
+    }
+
+    .hero-slide-0{
+        background-position:75% center !important;
+    }
+}
+
+/* Prevent slider animation from creating horizontal scrollbars */
+.hero-image{
+    clip-path:inset(0);
+}
+
+/* Respect accessibility preference */
+@media (prefers-reduced-motion:reduce){
+    .hero-slide,
+    .hero-slide.slide-in{
+        animation:none !important;
+        transition:none !important;
+    }
+}
+
+
+/* =========================================================
+   FINAL MOBILE CLEAN HERO FIX
+   This section is intentionally placed LAST.
+   It removes the crowded text-on-image layout on phones.
+   ========================================================= */
+
+@media (max-width:700px){
+
+    html, body{
+        width:100%;
+        overflow-x:hidden;
+    }
+
+    .hero{
+        position:relative !important;
+        display:flex !important;
+        flex-direction:column !important;
+        min-height:760px !important;
+        height:auto !important;
+        background:#111514 !important;
+        overflow:hidden !important;
+    }
+
+    /* Image gets its own clean area on top */
+    .hero-image{
+        display:block !important;
+        position:absolute !important;
+        top:0 !important;
+        left:0 !important;
+        right:0 !important;
+        width:100% !important;
+        height:320px !important;
+        overflow:hidden !important;
+        z-index:0 !important;
+        background:#111514 !important;
+    }
+
+    .hero-slide{
+        position:absolute !important;
+        inset:0 !important;
+        width:100% !important;
+        height:100% !important;
+        background-size:cover !important;
+        background-repeat:no-repeat !important;
+        background-position:center center !important;
+    }
+
+    /* Better focal point for the staff image */
+    .hero-slide-0{
+        background-position:68% center !important;
+    }
+
+    /* Dark gradient only over the image area */
+    .hero::after{
+        content:"" !important;
+        position:absolute !important;
+        top:0 !important;
+        left:0 !important;
+        right:0 !important;
+        bottom:auto !important;
+        width:100% !important;
+        height:320px !important;
+        z-index:1 !important;
+        background:
+            linear-gradient(
+                180deg,
+                rgba(0,0,0,.08) 0%,
+                rgba(0,0,0,.18) 45%,
+                rgba(17,21,20,.98) 100%
+            ) !important;
+        pointer-events:none !important;
+    }
+
+    /* Text becomes a separate clean section */
+    .hero-content{
+        position:relative !important;
+        z-index:3 !important;
+        width:100% !important;
+        min-height:auto !important;
+        margin-top:255px !important;
+        padding:38px 7% 48px !important;
+        background:linear-gradient(
+            180deg,
+            rgba(17,21,20,.20) 0%,
+            #111514 18%,
+            #111514 100%
+        ) !important;
+        display:flex !important;
+        flex-direction:column !important;
+        justify-content:flex-start !important;
+        align-items:flex-start !important;
+        box-sizing:border-box !important;
+    }
+
+    .hero-content h1{
+        margin:0 0 18px !important;
+        font-size:clamp(31px, 8.8vw, 42px) !important;
+        line-height:1.12 !important;
+        letter-spacing:-.7px !important;
+        max-width:100% !important;
+    }
+
+    .hero-content > p{
+        margin:0 0 26px !important;
+        max-width:360px !important;
+        font-size:15px !important;
+        line-height:1.62 !important;
+        color:#d8d8d8 !important;
+    }
+
+    .hero-content > p br{
+        display:none !important;
+    }
+
+    .highlights{
+        width:100% !important;
+        max-width:100% !important;
+        display:grid !important;
+        grid-template-columns:repeat(3, 1fr) !important;
+        gap:0 !important;
+        margin:0 0 28px !important;
+    }
+
+    .highlights div{
+        width:auto !important;
+        min-width:0 !important;
+        padding:0 7px !important;
+        gap:6px !important;
+        border-right:1px solid rgba(255,255,255,.16) !important;
+        box-sizing:border-box !important;
+    }
+
+    .highlights div:first-child{
+        padding-left:0 !important;
+    }
+
+    .highlights div:last-child{
+        border-right:0 !important;
+        padding-right:0 !important;
+    }
+
+    .highlights strong{
+        font-size:20px !important;
+    }
+
+    .highlights span{
+        font-size:9px !important;
+        line-height:1.35 !important;
+        white-space:normal !important;
+    }
+
+    .main-btn{
+        width:100% !important;
+        max-width:330px !important;
+        min-height:58px !important;
+        padding:14px 22px !important;
+        display:flex !important;
+        align-items:center !important;
+        justify-content:center !important;
+        gap:10px !important;
+        font-size:14px !important;
+        box-sizing:border-box !important;
+    }
+}
+
+/* Smaller phones */
+@media (max-width:480px){
+
+    .hero{
+        min-height:720px !important;
+    }
+
+    .hero-image,
+    .hero::after{
+        height:285px !important;
+    }
+
+    .hero-content{
+        margin-top:225px !important;
+        padding:35px 6% 42px !important;
+    }
+
+    .hero-content h1{
+        font-size:31px !important;
+    }
+
+    .hero-content > p{
+        font-size:14px !important;
+    }
+
+    .highlights span{
+        font-size:8.5px !important;
+    }
+}
+
+/* ELARIA Responsive Logo */
+.elaria-img-logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    transform: scale(2.2);
+    transform-origin: left center;
+}
+
+@media (max-width: 700px) {
+    .elaria-img-logo {
+        height: 30px;
+        transform: scale(1.8);
+        margin-top: 5px;
+    }
+}
+@media (max-width: 480px) {
+    .elaria-img-logo {
+        height: 25px;
+        transform: scale(1.6);
+        margin-top: 3px;
+    }
+}
+
+
+/* ELARIA Responsive Logo */
+.elaria-img-logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    transform: scale(2.5);
+    transform-origin: left center;
+}
+
+@media (max-width: 700px) {
+    .elaria-img-logo {
+        height: 40px;
+        transform: scale(2.2);
+        margin-top: 0px;
+    }
+}
+@media (max-width: 480px) {
+    .elaria-img-logo {
+        height: 36px;
+        transform: scale(2.1);
+        margin-top: 0px;
+    }
+}
+
+
+/* =========================================================
+   GLOBAL RESPONSIVE MASTER FIXES
+   ========================================================= */
+
+html, body {
+    overflow-x: hidden !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+img, video, canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.elaria-img-logo {
+    object-fit: contain;
+}
+
+/* Ensure no element can exceed viewport width */
+section, div, header, footer, nav, form, input, button {
+    max-width: 100vw;
+}
+
+/* Typography safeguards */
+h1, h2, h3, p, a, span {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* 4K and Ultra-wide monitors */
+@media (min-width: 1921px) {
+    body {
+        max-width: 1920px;
+        margin: 0 auto;
+        position: relative;
+        background-color: #121413; /* Match dark theme if applicable */
+    }
+}
+
+/* Fix specific fixed widths that might exist */
+@media (max-width: 768px) {
+    .container, .wrap, .inner {
+        width: 100% !important;
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+    
+    .jobs-list {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    }
+    
+    .booking-card {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .jobs-list {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .hero-content h1 {
+        font-size: clamp(28px, 8vw, 36px) !important;
+    }
+}
+

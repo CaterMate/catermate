@@ -1,0 +1,25 @@
+
+/* ELARIA Responsive Logo */
+.elaria-img-logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    transform: scale(2.5);
+    transform-origin: left center;
+}
+
+@media (max-width: 700px) {
+    .elaria-img-logo {
+        height: 40px;
+        transform: scale(2.2);
+        margin-top: 0px;
+    }
+}
+@media (max-width: 480px) {
+    .elaria-img-logo {
+        height: 36px;
+        transform: scale(2.1);
+        margin-top: 0px;
+    }
+}
+
